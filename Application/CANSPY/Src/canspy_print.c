@@ -35,7 +35,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_print.h"
 #include "canspy_uart.h"
@@ -68,27 +68,27 @@ int CANSPY_PRINT_MAX_Command = 0;
   * @retval Exit Status
   */
 int canspy_print_buffer(void *handle, void *buffer, int len){
-	
+
 	if(len <= 0){
-		
+
 		CANSPY_DEBUG_ERROR_0(ERROR, "Invalid buffer length");
 		return EXIT_FAILURE;
 	}
-	
+
 	if((handle == CANSPY_HANDLE_UART) && CANSPY_DEVICE_ACTIVE(CANSPY_UART)){
 
 		canspy_uart_queue(buffer, len);
 	}
 	else if(CANSPY_DEVICE_ACTIVE(CANSPY_ETH) && ((handle == CANSPY_HANDLE_ETH)
 	|| ((handle == CANSPY_HANDLE_UART) && CANSPY_ETH_CMD_Output && !CANSPY_DEVICE_ACTIVE(CANSPY_UART)))){
-		
+
 		canspy_eth_send(ETH_Tx_Buf[0], buffer, len, CANSPY_ETH_Mac[ETH_IF], CANSPY_ETH_Mac[ETH_BROADCAST], CANSPY_ETH_Type[ETH_IF], false);
 	}
 	else if(CANSPY_DEVICE_ACTIVE(CANSPY_SDCARD) && (handle != NULL)){
-		
+
 		canspy_sdcard_write(handle, buffer, len, false);
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -99,7 +99,7 @@ int canspy_print_buffer(void *handle, void *buffer, int len){
   * @retval Exit Status
   */
 int canspy_print_printable(void *handle, char single){
-	
+
 	if(single < 32 || single >= 127)
 		single = '.';
 
@@ -114,7 +114,7 @@ int canspy_print_printable(void *handle, char single){
   * @retval Exit Status
   */
 int canspy_print_string(void *handle, const char *string, int len){
-	
+
 	if(len == 0)
 		len = strlen(string);
 
@@ -129,7 +129,7 @@ int canspy_print_string(void *handle, const char *string, int len){
   * @retval Exit Status
   */
 int canspy_print_line(void *handle, const char *string, int len){
-	
+
 	return (canspy_print_string(handle, string, len)) | (canspy_print_buffer(handle, CANSPY_PRINT_BREAK, sizeof(CANSPY_PRINT_BREAK) - 1));
 }
 
@@ -141,25 +141,25 @@ int canspy_print_line(void *handle, const char *string, int len){
   * @retval Exit Status
   */
 int canspy_print_format(void *handle, const char *format, ...){
-	
+
 	int len;
 	va_list args;
-	
+
 	va_start(args, format);
 	len = vsnprintf(NULL, 0, format, args);
 	va_end(args);
-	
+
 	if(len > 0){
-		
+
 		char buf[len + 1];
-		
+
 		va_start(args, format);
 		len = vsnprintf(buf, len + 1, format, args);
 		va_end(args);
-		
+
 		return canspy_print_buffer(handle, buf, len);
 	}
-	
+
 	return EXIT_FAILURE;
 }
 
@@ -171,27 +171,27 @@ int canspy_print_format(void *handle, const char *format, ...){
   * @retval Exit Status
   */
 int canspy_print_format_line(void *handle, const char *format, ...){
-	
+
 	int len;
 	va_list args;
-	
+
 	va_start(args, format);
 	len = vsnprintf(NULL, 0, format, args);
 	va_end(args);
-	
+
 	if(len > 0){
-		
+
 		char buf[len + sizeof(CANSPY_PRINT_BREAK)];
-		
+
 		va_start(args, format);
 		len = vsnprintf(buf, len + 1, format, args);
 		va_end(args);
-		
+
 		strncpy(buf + len, CANSPY_PRINT_BREAK, sizeof(CANSPY_PRINT_BREAK));
-		
+
 		return canspy_print_buffer(handle, buf, len + sizeof(CANSPY_PRINT_BREAK) - 1);
 	}
-	
+
 	return EXIT_FAILURE;
 }
 
@@ -204,23 +204,23 @@ int canspy_print_format_line(void *handle, const char *format, ...){
   * @retval The length of the printed output
   */
 int canspy_print_format_buffer(char *buffer, int size, const char *format, ...){
-	
+
 	int len;
 	va_list args;
-	
+
 	va_start(args, format);
 	len = vsnprintf(NULL, 0, format, args);
 	va_end(args);
-	
+
 	if(len > 0 && (len + 1) <= size){
-		
+
 		va_start(args, format);
 		vsnprintf(buffer, len + 1, format, args);
 		va_end(args);
-		
+
 		return len;
 	}
-	
+
 	return 0;
 }
 
@@ -231,32 +231,32 @@ int canspy_print_format_buffer(char *buffer, int size, const char *format, ...){
   * @retval Exit Status
   */
 char *canspy_print_format_alloc(const char *format, ...){
-	
+
 	int len;
 	va_list args;
 	char *out;
-	
+
 	va_start(args, format);
 	len = vsnprintf(NULL, 0, format, args);
 	va_end(args);
-	
+
 	if(len > 0){
-		
+
 		va_start(args, format);
 		out = malloc(len + 1);
-		
+
 		if(out == NULL){
-			
+
 			CANSPY_DEBUG_ERROR_0(FATAL, CANSPY_MEMORY_ERROR_Alloc);
 			return NULL;
 		}
-		
+
 		vsnprintf(out, len + 1, format, args);
 		va_end(args);
-		
+
 		return out;
 	}
-	
+
 	return NULL;
 }
 
@@ -270,21 +270,21 @@ char *canspy_print_format_alloc(const char *format, ...){
   * @retval Exit Status
   */
 int canspy_print_padding(void *handle, const char *string, int len, int *p_max, int min){
-	
+
 	int i;
 	int nb;
-	
+
 	if(len == 0)
 		len = strlen(string);
-	
+
 	if(len > *p_max)
 		*p_max = len;
-	
+
 	nb = (*p_max / TAB_LEN) - (len / TAB_LEN) + min;
-	
+
 	for(i = 0; i < nb; i++)
 		canspy_print_string(handle, (CANSPY_PRINT_PADCHAR), sizeof(CANSPY_PRINT_PADCHAR) - 1);
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -298,9 +298,9 @@ int canspy_print_padding(void *handle, const char *string, int len, int *p_max, 
   * @retval Exit Status
   */
 int canspy_print_padding_string(void *handle, const char *string, int len, int *p_max, int min){
-	
+
 	if(len == 0)
 		len = strlen(string);
-	
+
 	return canspy_print_string(handle, string, len) | (*p_max != 0 ? canspy_print_padding(handle, string, len, p_max, min) : EXIT_SUCCESS);
 }

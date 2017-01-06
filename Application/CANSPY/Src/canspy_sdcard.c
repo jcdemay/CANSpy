@@ -33,7 +33,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_sdcard.h"
 #include "canspy_can.h"
@@ -71,41 +71,41 @@ char CANSPY_SDCARD_NAME_Shared[_MAX_LFN + 1];
   * @retval Exit Status
   */
 int canspy_sdcard_device(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
-	
+
 	if(call == DEV_INIT){
-		
+
 		MX_SDIO_SD_Init();
 	}
 	else if(call == DEV_START){
-		
+
 		if(FATFS_LinkDriver(&SD_Driver, CANSPY_SDCARD_Drive) !=0){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to link FATFS driver");
 			return EXIT_FAILURE;
 		}
-				
+
 		if(f_mount(&CANSPY_SDCARD_Filesystem, CANSPY_SDCARD_Drive, 1) != FR_OK){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to mount FATFS drive");
 			return EXIT_FAILURE;
 		}
 	}
 	else if(call == DEV_STOP){
-		
+
 		if(f_mount(NULL, CANSPY_SDCARD_Drive, 0) != FR_OK){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to unmount FATFS driver");
 			return EXIT_FAILURE;
 		}
-		
+
 		 if(FATFS_UnLinkDriver(CANSPY_SDCARD_Drive) != 0){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to unlink FATFS driver");
 			return EXIT_FAILURE;
 		}
 	}
 	else{
-		
+
 		CANSPY_DEBUG_ERROR_1(WARN, CANSPY_DEVICE_ERROR_Unknown, call);
 		return EXIT_FAILURE;
 	}
@@ -119,7 +119,7 @@ int canspy_sdcard_device(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
 	* @retval Exit Status
   */
 void canspy_sdcard_init(CANSPY_SDCARD_FIL *bfp){
-	
+
 	memset(bfp, sizeof(*bfp), 0);
 }
 
@@ -131,7 +131,7 @@ void canspy_sdcard_init(CANSPY_SDCARD_FIL *bfp){
   * @retval Exit Status
   */
 int canspy_sdcard_open(CANSPY_SDCARD_FIL *bfp, const char* path, BYTE mode){
-	
+
 	if(f_open(&(bfp->fd), path, mode) == FR_OK)
 		return EXIT_SUCCESS;
 	else
@@ -147,15 +147,15 @@ int canspy_sdcard_open(CANSPY_SDCARD_FIL *bfp, const char* path, BYTE mode){
   * @retval Exit Status
   */
 int canspy_sdcard_direct_read(FIL *fp, void *buffer, int length, UINT *p_read){
-	
+
 	FRESULT result;
-	
+
 	do{
-		
+
 		result = f_read(fp, buffer, length, p_read);
 	}
 	while(result == FR_NOT_READY);
-	
+
 	if(result != FR_OK || *p_read == 0)
 		return EXIT_FAILURE;
 	else
@@ -174,9 +174,9 @@ int canspy_sdcard_read(CANSPY_SDCARD_FIL *bfp, void *buffer, int length, UINT *p
 
 	int tmp_len;
 	UINT tmp_read;
-	
+
 	if(bfp->buf_ptr == NULL){
-		
+
 		return canspy_sdcard_direct_read(&(bfp->fd), buffer, length, p_read);
 	}
 	else if(bfp->buf_ind == bfp->buf_len || bfp->buf_len == 0){
@@ -186,25 +186,25 @@ int canspy_sdcard_read(CANSPY_SDCARD_FIL *bfp, void *buffer, int length, UINT *p
 		else
 			bfp->buf_ind = 0;
 	}
-	
+
 	if(length > (tmp_len = bfp->buf_len - bfp->buf_ind)){
-			
+
 		memcpy(buffer, bfp->buf_ptr + bfp->buf_ind, tmp_len);
 		bfp->buf_len = 0;
 		*p_read = tmp_len;
-		
+
 		if(canspy_sdcard_read(bfp, (uint8_t *)buffer + tmp_len, length - tmp_len, &tmp_read) != EXIT_SUCCESS)
 			return EXIT_FAILURE;
 		else
 			*p_read += tmp_read;
 	}
 	else{
-		
+
 		memcpy(buffer, bfp->buf_ptr + bfp->buf_ind, length);
 		bfp->buf_ind += length;
 		*p_read = length;
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -217,30 +217,30 @@ int canspy_sdcard_read(CANSPY_SDCARD_FIL *bfp, void *buffer, int length, UINT *p
   * @retval Exit Status
   */
 int canspy_sdcard_direct_write(FIL *fp, void *buffer, int length, bool sync){
-	
+
 	FRESULT result;
 	UINT written;
-	
+
 	while(length != 0 && buffer != NULL){
-				
+
 		result = f_write(fp, buffer, length, &written);
-				
+
 		if(result != FR_OK && result != FR_NOT_READY){
 
 			CANSPY_DEBUG_ERROR_1(ERROR, "Failed to write on SDCARD: error %i", result);
 			return EXIT_FAILURE;
 		}
-				
+
 		if(result == FR_OK){
-					
+
 			length -= written;
 			buffer = ((uint8_t *)buffer) + written;
 		}
 	}
-		
+
 	if(sync)
 		f_sync(fp);
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -253,38 +253,38 @@ int canspy_sdcard_direct_write(FIL *fp, void *buffer, int length, bool sync){
   * @retval Exit Status
   */
 int canspy_sdcard_write(CANSPY_SDCARD_FIL *bfp, void *buffer, int length, bool flush){
-	
+
 	int tmp_len;
-	
+
 	if(bfp->buf_ptr == NULL){
-		
+
 		return canspy_sdcard_direct_write(&(bfp->fd), buffer, length, true);
 	}
 	else if(bfp->buf_ind == bfp->buf_size || (flush == true && bfp->buf_ind != 0)){
-		
+
 		if(canspy_sdcard_direct_write(&(bfp->fd), bfp->buf_ptr, bfp->buf_ind, true) != EXIT_SUCCESS)
 			return EXIT_FAILURE;
 		else
 			bfp->buf_ind = 0;
 	}
-	
+
 	if(length != 0 && buffer != NULL){
-		
+
 		if(length > (tmp_len = bfp->buf_size - bfp->buf_ind)){
-		
+
 			memcpy(bfp->buf_ptr + bfp->buf_ind, buffer, tmp_len);
 			bfp->buf_ind += tmp_len;
-			
+
 			if(canspy_sdcard_write(bfp, (uint8_t *)buffer + tmp_len, length - tmp_len, false) != EXIT_SUCCESS)
 				return EXIT_FAILURE;
 		}
 		else{
-			
+
 			memcpy(bfp->buf_ptr + bfp->buf_ind, buffer, length);
 			bfp->buf_ind += length;
 		}
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -294,7 +294,7 @@ int canspy_sdcard_write(CANSPY_SDCARD_FIL *bfp, void *buffer, int length, bool f
 	* @retval Exit Status
   */
 int canspy_sdcard_close(CANSPY_SDCARD_FIL *bfp){
-	
+
 	if(f_close(&(bfp->fd)) == FR_OK)
 		return EXIT_SUCCESS;
 	else
@@ -311,18 +311,18 @@ int canspy_sdcard_capture(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 
 	SOCKETCAN can_frame;
 	CANSPY_PCAP_HEADER_RECORD pcap_frame_header;
-	
+
 	static int fil_ctr = 1;
 	static uint8_t write_buffer[UART_LINE_TX_BUF_SIZE];
 	static CANSPY_SDCARD_FIL cap_fd;
-	
+
 	static char cap_prefix[_MAX_LFN + 1] = "can-";
 	static bool cap_inj = false;
 	static CANSPY_FILTER_ACT cap_fil = ACT_ANY;
 	static bool cap_buf = false;
 
 	if(flag == SVC_INIT){
-		
+
 		CANSPY_SERVICE_OPTION("cap_pre", CANSPY_OPTION_TYPES_Range[OPTION_STRING], CANSPY_OPTION_TYPES_Length[OPTION_STRING],
 			cap_prefix, "The prefix used to create capture files", RESTART);
 		CANSPY_SERVICE_OPTION("cap_inj", CANSPY_OPTION_TYPES_Range[OPTION_BOOL], CANSPY_OPTION_TYPES_Length[OPTION_BOOL],
@@ -333,42 +333,42 @@ int canspy_sdcard_capture(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			&cap_buf, "Specifies whether to rely on buffered capture operations", INSTANT);
 	}
 	else if(flag == SVC_START){
-		
+
 		canspy_sdcard_init(&cap_fd);
-		
+
 		do{
-			
+
 			canspy_print_format_buffer(CANSPY_SDCARD_NAME_Shared, sizeof(CANSPY_SDCARD_NAME_Shared), "%s%i.cap", cap_prefix, fil_ctr);
 			fil_ctr++;
 		}
 		while(canspy_sdcard_open(&cap_fd, CANSPY_SDCARD_NAME_Shared, FA_CREATE_NEW | FA_WRITE) != EXIT_SUCCESS && fil_ctr < CANSPY_SDCARD_MAX_FILES);
-		
+
 		if(fil_ctr == CANSPY_SDCARD_MAX_FILES){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to open a capture file on the SDCARD");
 			return EXIT_FAILURE;
 		}
 		else
 			canspy_print_buffer(&cap_fd, &CANSPY_PCAP_FILE_Header, sizeof(CANSPY_PCAP_FILE_Header));
-		
+
 		if(cap_buf){
-			
+
 			cap_fd.buf_ptr = write_buffer;
 			cap_fd.buf_size = sizeof(write_buffer);
 		}
 		else{
-			
+
 			cap_fd.buf_ptr = NULL;
 			cap_fd.buf_size = 0;
 		}
 	}
 	else if(flag == SVC_STOP){
-		
+
 		canspy_sdcard_write(&cap_fd, NULL, 0, true);
 		canspy_sdcard_close(&cap_fd);
 	}
 	else if(flag == SVC_GET){
-		
+
 		if(CANSPY_OPTION_CMP(cap_prefix))
 			CANSPY_OPTION_GET(string, cap_prefix);
 		else if(CANSPY_OPTION_CMP(&cap_inj))
@@ -379,7 +379,7 @@ int canspy_sdcard_capture(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			CANSPY_OPTION_GET(bool, &cap_buf);
 	}
 	else if(flag == SVC_SET){
-		
+
 		if(CANSPY_OPTION_CMP(cap_prefix))
 			CANSPY_OPTION_SET(string, cap_prefix);
 		else if(CANSPY_OPTION_CMP(&cap_inj))
@@ -392,23 +392,23 @@ int canspy_sdcard_capture(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 	else if((flag == CAN1_RX || flag == CAN2_RX)
 		&& (cap_fil == ACT_ANY || cap_fil == CANSPY_CAN_Match[flag - 1]
 		|| (cap_fil == ACT_FWRD && CANSPY_CAN_Match[flag - 1] == ACT_ALTR))){
-		
+
 		canspy_can_wrap(&can_frame, canspy_sched_buffer(flag), true);
 		canspy_pcap_write(&cap_fd, &can_frame, &pcap_frame_header, flag);
 	}
 	else if(cap_inj && flag == INJ_ETH){
-		
+
 		canspy_pcap_write(&cap_fd, &CANSPY_INJ_ETH_Sock, &pcap_frame_header, CANSPY_INJ_ETH_If);
 	}
 	else if(cap_inj && flag == INJ_SVC){
-		
+
 		canspy_pcap_write(&cap_fd, &CANSPY_INJ_SVC_Sock, &pcap_frame_header, CANSPY_INJ_SVC_If);
 	}
 	else if(cap_inj && flag == INJ_SVC){
 
 		canspy_pcap_write(&cap_fd, &CANSPY_INJ_UART_Sock, &pcap_frame_header, CANSPY_INJ_UART_If);
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -423,12 +423,12 @@ int canspy_sdcard_logging(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 	static int fil_ctr = 1;
 	static uint8_t write_buffer[UART_LINE_TX_BUF_SIZE];
 	static CANSPY_SDCARD_FIL log_fd;
-	
+
 	static char log_prefix[_MAX_LFN + 1] = "evt-";
 	static bool log_buf = false;
-		
+
 	if(flag == SVC_INIT){
-		
+
 		CANSPY_SERVICE_OPTION("log_pre", CANSPY_OPTION_TYPES_Range[OPTION_STRING], CANSPY_OPTION_TYPES_Length[OPTION_STRING],
 			log_prefix, "The prefix used to create logging files", RESTART);
 		CANSPY_SERVICE_OPTION("log_dbg", CANSPY_OPTION_TYPES_Range[OPTION_DEBUG], CANSPY_OPTION_TYPES_Length[OPTION_DEBUG],
@@ -437,50 +437,50 @@ int canspy_sdcard_logging(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			&log_buf, "Specifies whether to rely on buffered logging operations", INSTANT);
 	}
 	else if(flag == SVC_START){
-		
+
 		canspy_sdcard_init(&log_fd);
-		
+
 		do{
-			
+
 			canspy_print_format_buffer(CANSPY_SDCARD_NAME_Shared, sizeof(CANSPY_SDCARD_NAME_Shared), "%s%i.log", log_prefix, fil_ctr);
 			fil_ctr++;
 		}
 		while(canspy_sdcard_open(&log_fd, CANSPY_SDCARD_NAME_Shared, FA_CREATE_NEW | FA_WRITE) != EXIT_SUCCESS && fil_ctr < CANSPY_SDCARD_MAX_FILES);
-		
+
 		if(fil_ctr == CANSPY_SDCARD_MAX_FILES){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to open a logging file on SDCARD");
 			return EXIT_FAILURE;
 		}
 		else{
-			
+
 			canspy_debug_stats(CANSPY_HANDLE_UART, CAN_IF1, true);
 			canspy_debug_stats(CANSPY_HANDLE_UART, CAN_IF2, true);
 			CANSPY_SDCARD_Log = &log_fd;
 		}
-		
+
 		if(log_buf){
-			
+
 			log_fd.buf_ptr = write_buffer;
 			log_fd.buf_size = sizeof(write_buffer);
 		}
 		else{
-			
+
 			log_fd.buf_ptr = NULL;
 			log_fd.buf_size = 0;
 		}
 	}
 	else if(flag == SVC_STOP){
-	
+
 		canspy_debug_stats(CANSPY_SDCARD_Log, CAN_IF1, false);
 		canspy_debug_stats(CANSPY_SDCARD_Log, CAN_IF2, false);
 		canspy_sdcard_write(&log_fd, NULL, 0, true);
-		
+
 		CANSPY_SDCARD_Log = NULL;
 		canspy_sdcard_close(&log_fd);
 	}
 	else if(flag == SVC_GET){
-		
+
 		if(CANSPY_OPTION_CMP(log_prefix))
 			CANSPY_OPTION_GET(string, log_prefix);
 		else if(CANSPY_OPTION_CMP(&CANSPY_DEBUG_SDCARD_Print))
@@ -489,7 +489,7 @@ int canspy_sdcard_logging(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			CANSPY_OPTION_GET(bool, &log_buf);
 	}
 	else if(flag == SVC_SET){
-		
+
 		if(CANSPY_OPTION_CMP(log_prefix))
 			CANSPY_OPTION_SET(string, log_prefix);
 		else if(CANSPY_OPTION_CMP(&CANSPY_DEBUG_SDCARD_Print))
@@ -498,11 +498,11 @@ int canspy_sdcard_logging(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			CANSPY_OPTION_SET(bool, &log_buf);
 	}
 	else{
-		
+
 		/* Process flag using the debug event function */
 		canspy_debug_event(flag, &log_fd);
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -515,7 +515,7 @@ int canspy_sdcard_logging(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 
 	uint8_t can_if;
-	
+
 	static uint8_t read_buffer[UART_LINE_TX_BUF_SIZE / 4];
 	static CANSPY_SDCARD_FIL rep_fd;
 	static CANSPY_PCAP_HEADER_RECORD cur_header;
@@ -524,9 +524,9 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 	static char CANSPY_SDCARD_REPLAY_File[_MAX_LFN + 1] = "can-1.cap";
 	static bool rep_inf = true;
 	static bool rep_buf = false;
-		
+
 	if(flag == SVC_INIT){
-		
+
 		CANSPY_SERVICE_OPTION("rep_fil", CANSPY_OPTION_TYPES_Range[OPTION_STRING], CANSPY_OPTION_TYPES_Length[OPTION_STRING],
 			CANSPY_SDCARD_REPLAY_File, "The capture file to replay", RESTART);
 		CANSPY_SERVICE_OPTION("rep_can", CANSPY_OPTION_TYPES_Range[OPTION_CANIF], CANSPY_OPTION_TYPES_Length[OPTION_CANIF],
@@ -537,9 +537,9 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			&rep_buf, "Specifies whether to rely on buffered read operations", RESTART);
 	}
 	else if(flag == SVC_START){
-		
+
 		canspy_sdcard_init(&rep_fd);
-		
+
 		if(canspy_sdcard_open(&rep_fd, CANSPY_SDCARD_REPLAY_File, FA_OPEN_EXISTING | FA_READ) != EXIT_SUCCESS || canspy_pcap_check(&rep_fd) != EXIT_SUCCESS)
 			return EXIT_FAILURE;
 
@@ -549,7 +549,7 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			rep_fd.buf_size = sizeof(read_buffer);
 		}
 		else{
-			
+
 			rep_fd.buf_ptr = NULL;
 			rep_fd.buf_size = NULL;
 		}
@@ -559,7 +559,7 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 		canspy_sdcard_close(&rep_fd);
 	}
 	else if(flag == SVC_GET){
-		
+
 		if(CANSPY_OPTION_CMP(CANSPY_SDCARD_REPLAY_File))
 			CANSPY_OPTION_GET(string, CANSPY_SDCARD_REPLAY_File);
 		else if(CANSPY_OPTION_CMP(&fil_can))
@@ -570,7 +570,7 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			CANSPY_OPTION_GET(bool, &rep_buf);
 	}
 	else if(flag == SVC_SET){
-		
+
 		if(CANSPY_OPTION_CMP(CANSPY_SDCARD_REPLAY_File))
 			CANSPY_OPTION_SET(string, CANSPY_SDCARD_REPLAY_File);
 		else if(CANSPY_OPTION_CMP(&fil_can))
@@ -581,11 +581,11 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			CANSPY_OPTION_SET(bool, &rep_buf);
 	}
 	else if(CANSPY_SCHED_Flags[INJ_SVC] == 0){
-		
+
 		if(canspy_pcap_walk(&rep_fd, &CANSPY_INJ_SVC_Sock, &cur_header, &can_if) == EXIT_SUCCESS){
-			
+
 			if(fil_can == CAN_ANY){
-				
+
 				if(can_if != 0)
 					CANSPY_INJ_SVC_If = can_if;
 				else
@@ -593,21 +593,21 @@ int canspy_sdcard_replay(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			}
 			else
 				CANSPY_INJ_SVC_If = fil_can;
-			
+
 			CANSPY_SCHED_SIGNAL(INJ_SVC);
 		}
 		else{
-			
+
 			if(rep_inf){
-				
+
 				CANSPY_SERVICE_RESTART();
 			}
 			else{
-				
+
 				CANSPY_SERVICE_NOMORE();
 			}
 		}
 	}
-	
+
 	return EXIT_SUCCESS;
 }

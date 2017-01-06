@@ -31,7 +31,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_sched.h"
 #include "canspy_can.h"
@@ -91,7 +91,7 @@ int main(void){
 	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_RESET);
 	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_RESET);
 	HAL_GPIO_WritePin(GPIOD, GPIO_PIN_15, GPIO_PIN_RESET);
-	
+
 	/* Initializing the scheduler */
 	canspy_sched_init();
 
@@ -101,7 +101,7 @@ int main(void){
 	canspy_device_register(CANSPY_CAN2, canspy_can_device2, "CAN2", &hcan2, START);
 	canspy_device_register(CANSPY_ETH, canspy_eth_device, "ETH", &heth, START);
 	canspy_device_register(CANSPY_SDCARD, canspy_sdcard_device, "SDCARD", &hsd, STOP);
-		
+
 	/* Registering SDCARD services */
 	canspy_service_register(CANSPY_SDCARD, canspy_sdcard_capture, "capture", "Traffic capture (PCAP format)", SHARE, SYNC, STOP);
 	canspy_service_register(CANSPY_SDCARD, canspy_sdcard_logging, "logging", "Event logging", SHARE, SYNC, STOP);
@@ -111,18 +111,18 @@ int main(void){
 	canspy_service_register(CANSPY_ETH, canspy_eth_bridge, "bridge", "Bridge mode (Tapping and injecting)", EXCL, SYNC, STOP);
 	canspy_service_register(CANSPY_ETH, canspy_eth_wiretap, "wiretap", "Wiretap mode (SocketCAN encapsulation)", EXCL, SYNC, START);
 	canspy_service_register(CANSPY_ETH, canspy_eth_command, "command", "Command execution over Ethernet", SHARE, SYNC, START);
-	
+
 	/* Registering CAN1 and CAN2 services at the same time */
 	CANSPY_SCHED_REGISTER_CAN_ALL(CANSPY_CAN, canspy_can_inject, "inject", "Message injection for CAN", SHARE, SYNC, START);
 	CANSPY_SCHED_REGISTER_CAN_ALL(CANSPY_CAN, canspy_can_filter, "filter", "Traffic filtering for CAN", EXCL, SYNC, STOP);
 	CANSPY_SCHED_REGISTER_CAN_ALL(CANSPY_CAN, canspy_can_forward, "forward", "Traffic forwarding for CAN", EXCL, SYNC, STOP);
-		
+
 	/* Registering UART services */
 	canspy_service_register(CANSPY_UART, canspy_uart_print, "print", "Synchronous printing (optional)", SHARE, SYNC, STOP);
 	canspy_service_register(CANSPY_UART, canspy_uart_monitor, "monitor", "Traffic monitoring", EXCL, SYNC, STOP);
 	canspy_service_register(CANSPY_UART, canspy_uart_viewing, "viewing", "Event viewing", EXCL, SYNC, STOP);
 	canspy_service_register(CANSPY_UART, canspy_uart_shell, "shell", "Interactive shell", EXCL, SYNC, START);
-	
+
 	/* Lowering debug levels after the boot */
 	CANSPY_DEBUG_UART_Print = DBG_FATAL;
 	CANSPY_DEBUG_ETH_Print = DBG_FATAL;

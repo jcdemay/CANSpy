@@ -1,1840 +1,0 @@
-Dependencies for Project 'CANSPY', Target 'CANSPY Configuration': (DO NOT MODIFY !)
-F (..\Application\CANSPY\Src\canspy_option.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_option.o" --omf_browse "canspy configuration\canspy_option.crf" --depend "canspy configuration\canspy_option.d")
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-F (..\Application\CANSPY\Src\canspy_device.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_device.o" --omf_browse "canspy configuration\canspy_device.crf" --depend "canspy configuration\canspy_device.d")
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_service.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_service.o" --omf_browse "canspy configuration\canspy_service.crf" --depend "canspy configuration\canspy_service.d")
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_sched.c)(0x579E63DC)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_sched.o" --omf_browse "canspy configuration\canspy_sched.crf" --depend "canspy configuration\canspy_sched.d")
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_main.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_main.o" --omf_browse "canspy configuration\canspy_main.crf" --depend "canspy configuration\canspy_main.d")
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_can.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_can.o" --omf_browse "canspy configuration\canspy_can.crf" --depend "canspy configuration\canspy_can.d")
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-F (..\Application\CANSPY\Src\canspy_filter.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_filter.o" --omf_browse "canspy configuration\canspy_filter.crf" --depend "canspy configuration\canspy_filter.d")
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\memmem.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\echo-core.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_eth.c)(0x579E63C2)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_eth.o" --omf_browse "canspy configuration\canspy_eth.crf" --depend "canspy configuration\canspy_eth.d")
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_shell.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_sdcard.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_sdcard.o" --omf_browse "canspy configuration\canspy_sdcard.crf" --depend "canspy configuration\canspy_sdcard.d")
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (..\Application\CANSPY\Inc\canspy_pcap.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_pcap.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_pcap.o" --omf_browse "canspy configuration\canspy_pcap.crf" --depend "canspy configuration\canspy_pcap.d")
-I (..\Application\CANSPY\Inc\canspy_pcap.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-F (..\Application\CANSPY\Src\canspy_uart.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_uart.o" --omf_browse "canspy configuration\canspy_uart.crf" --depend "canspy configuration\canspy_uart.d")
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_shell.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_cmd.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_shell.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_shell.o" --omf_browse "canspy configuration\canspy_shell.crf" --depend "canspy configuration\canspy_shell.d")
-I (..\Application\CANSPY\Inc\canspy_shell.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_cmd.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_cmd.o" --omf_browse "canspy configuration\canspy_cmd.crf" --depend "canspy configuration\canspy_cmd.d")
-I (..\Application\CANSPY\Inc\canspy_cmd.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_shell.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_pcap.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_print.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_print.o" --omf_browse "canspy configuration\canspy_print.crf" --depend "canspy configuration\canspy_print.d")
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-F (..\Application\CANSPY\Src\canspy_debug.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\canspy_debug.o" --omf_browse "canspy configuration\canspy_debug.crf" --depend "canspy configuration\canspy_debug.d")
-I (..\Application\CANSPY\Inc\canspy_uart.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\CANSPY\Inc\canspy_sched.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_option.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_device.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_service.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_debug.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_print.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_can.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_filter.h)(0x579E5EA3)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-I (..\Application\CANSPY\Inc\canspy_eth.h)(0x579E62E4)
-I (..\Application\CANSPY\Inc\canspy_sdcard.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-F (..\Application\LIB\Src\memmem.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\memmem.o" --omf_browse "canspy configuration\memmem.crf" --depend "canspy configuration\memmem.d")
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\LIB\Inc\memmem.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-F (..\Application\LIB\Src\slre.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\slre.o" --omf_browse "canspy configuration\slre.crf" --depend "canspy configuration\slre.d")
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\ctype.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Application\LIB\Inc\slre.h)(0x579E5EA3)
-F (..\Application\LIB\Src\echo-core.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\echo-core.o" --omf_browse "canspy configuration\echo-core.crf" --depend "canspy configuration\echo-core.d")
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\ctype.h)(0x55AF4A52)
-I (..\Application\LIB\Inc\echo-core.h)(0x579E5EA3)
-F (..\Application\HAL\Src\stm32f4xx_it.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_it.o" --omf_browse "canspy configuration\stm32f4xx_it.crf" --depend "canspy configuration\stm32f4xx_it.d")
-I (..\Application\HAL\Inc\stm32f4xx_it.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_hal_msp.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_msp.o" --omf_browse "canspy configuration\stm32f4xx_hal_msp.crf" --depend "canspy configuration\stm32f4xx_hal_msp.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_gpio.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_gpio.o" --omf_browse "canspy configuration\stm32f4xx_gpio.crf" --depend "canspy configuration\stm32f4xx_gpio.d")
-I (..\Application\HAL\Inc\stm32f4xx_gpio.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_usart.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_usart.o" --omf_browse "canspy configuration\stm32f4xx_usart.crf" --depend "canspy configuration\stm32f4xx_usart.d")
-I (..\Application\HAL\Inc\stm32f4xx_usart.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_can.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_can.o" --omf_browse "canspy configuration\stm32f4xx_can.crf" --depend "canspy configuration\stm32f4xx_can.d")
-I (..\Application\HAL\Inc\stm32f4xx_can.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_eth.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_eth.o" --omf_browse "canspy configuration\stm32f4xx_eth.crf" --depend "canspy configuration\stm32f4xx_eth.d")
-I (..\Application\HAL\Inc\stm32f4xx_eth.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_bsp_driver_sd.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_bsp_driver_sd.o" --omf_browse "canspy configuration\stm32f4xx_bsp_driver_sd.crf" --depend "canspy configuration\stm32f4xx_bsp_driver_sd.d")
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Application\HAL\Src\stm32f4xx_fatfs.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_fatfs.o" --omf_browse "canspy configuration\stm32f4xx_fatfs.crf" --depend "canspy configuration\stm32f4xx_fatfs.d")
-I (..\Application\HAL\Inc\stm32f4xx_fatfs.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\drivers\sd_diskio.h)(0x579E5EA3)
-F (..\Drivers\CMSIS\Device\ST\STM32F4xx\Source\Templates\arm\startup_stm32f407xx.s)(0x579E5EA3)(--cpu Cortex-M4.fp -g --apcs=interwork -I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include--pd "__UVISION_VERSION SETA 516" --pd "STM32F407xx SETA 1"--list startup_stm32f407xx.lst --xref -o "canspy configuration\startup_stm32f407xx.o" --depend "canspy configuration\startup_stm32f407xx.d")
-F (..\Drivers\CMSIS\Device\ST\STM32F4xx\Source\Templates\system_stm32f4xx.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\system_stm32f4xx.o" --omf_browse "canspy configuration\system_stm32f4xx.crf" --depend "canspy configuration\system_stm32f4xx.d")
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal.o" --omf_browse "canspy configuration\stm32f4xx_hal.crf" --depend "canspy configuration\stm32f4xx_hal.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_dma.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_dma.o" --omf_browse "canspy configuration\stm32f4xx_hal_dma.crf" --depend "canspy configuration\stm32f4xx_hal_dma.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_dma_ex.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_dma_ex.o" --omf_browse "canspy configuration\stm32f4xx_hal_dma_ex.crf" --depend "canspy configuration\stm32f4xx_hal_dma_ex.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_flash.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_flash.o" --omf_browse "canspy configuration\stm32f4xx_hal_flash.crf" --depend "canspy configuration\stm32f4xx_hal_flash.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_flash_ex.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_flash_ex.o" --omf_browse "canspy configuration\stm32f4xx_hal_flash_ex.crf" --depend "canspy configuration\stm32f4xx_hal_flash_ex.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_flash_ramfunc.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_flash_ramfunc.o" --omf_browse "canspy configuration\stm32f4xx_hal_flash_ramfunc.crf" --depend "canspy configuration\stm32f4xx_hal_flash_ramfunc.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_pwr_ex.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_pwr_ex.o" --omf_browse "canspy configuration\stm32f4xx_hal_pwr_ex.crf" --depend "canspy configuration\stm32f4xx_hal_pwr_ex.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_pwr.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_pwr.o" --omf_browse "canspy configuration\stm32f4xx_hal_pwr.crf" --depend "canspy configuration\stm32f4xx_hal_pwr.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_cortex.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_cortex.o" --omf_browse "canspy configuration\stm32f4xx_hal_cortex.crf" --depend "canspy configuration\stm32f4xx_hal_cortex.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_rcc.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_rcc.o" --omf_browse "canspy configuration\stm32f4xx_hal_rcc.crf" --depend "canspy configuration\stm32f4xx_hal_rcc.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_rcc_ex.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_rcc_ex.o" --omf_browse "canspy configuration\stm32f4xx_hal_rcc_ex.crf" --depend "canspy configuration\stm32f4xx_hal_rcc_ex.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_gpio.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_gpio.o" --omf_browse "canspy configuration\stm32f4xx_hal_gpio.crf" --depend "canspy configuration\stm32f4xx_hal_gpio.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_uart.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_uart.o" --omf_browse "canspy configuration\stm32f4xx_hal_uart.crf" --depend "canspy configuration\stm32f4xx_hal_uart.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_can.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_can.o" --omf_browse "canspy configuration\stm32f4xx_hal_can.crf" --depend "canspy configuration\stm32f4xx_hal_can.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_eth.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_eth.o" --omf_browse "canspy configuration\stm32f4xx_hal_eth.crf" --depend "canspy configuration\stm32f4xx_hal_eth.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_hal_sd.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_hal_sd.o" --omf_browse "canspy configuration\stm32f4xx_hal_sd.crf" --depend "canspy configuration\stm32f4xx_hal_sd.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\HAL\Src\stm32f4xx_ll_sdmmc.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\stm32f4xx_ll_sdmmc.o" --omf_browse "canspy configuration\stm32f4xx_ll_sdmmc.crf" --depend "canspy configuration\stm32f4xx_ll_sdmmc.d")
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-F (..\Drivers\FATFS\Common\ff.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\ff.o" --omf_browse "canspy configuration\ff.crf" --depend "canspy configuration\ff.d")
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x55AF4A52)
-F (..\Drivers\FATFS\Common\diskio.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\diskio.o" --omf_browse "canspy configuration\diskio.crf" --depend "canspy configuration\diskio.d")
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-F (..\Drivers\FATFS\Common\ff_gen_drv.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\ff_gen_drv.o" --omf_browse "canspy configuration\ff_gen_drv.crf" --depend "canspy configuration\ff_gen_drv.d")
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-F (..\Drivers\FATFS\Drivers\sd_diskio.c)(0x579E5EA3)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\sd_diskio.o" --omf_browse "canspy configuration\sd_diskio.crf" --depend "canspy configuration\sd_diskio.d")
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\string.h)(0x55AF4A52)
-I (..\Drivers\FATFS\Include\ff_gen_drv.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\diskio.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-F (..\Drivers\FATFS\Option\ccsbcs.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\ccsbcs.o" --omf_browse "canspy configuration\ccsbcs.crf" --depend "canspy configuration\ccsbcs.d")
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)
-F (..\Drivers\FATFS\Option\syscall.c)(0x579E5EA4)(-c --cpu Cortex-M4.fp -g -O3 -Otime --apcs=interwork --split_sections -I..\Application\CANSPY\Inc -I..\Application\LIB\Inc -I..\Application\HAL\Inc -I..\Drivers\CMSIS\Include -I..\Drivers\CMSIS\Device\ST\STM32F4xx\Include -I..\Drivers\HAL\Inc -I..\Drivers\HAL\Inc\Legacy -I..\Drivers\FATFS\Include -I..\Drivers\FATFS\drivers --C99 --gnu-I Z:\home\jcdemay\Documents\canspy\MDK-ARM\RTE-I C:\Tools\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.6.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-I C:\Tools\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="516" -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o "canspy configuration\syscall.o" --omf_browse "canspy configuration\syscall.crf" --depend "canspy configuration\syscall.d")
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x55AF4A52)
-I (..\Drivers\FATFS\Include\ff.h)(0x579E5EA3)
-I (..\Drivers\FATFS\Include\integer.h)(0x579E5EA3)
-I (..\Application\HAL\Inc\stm32f4xx_ffconf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_hal_conf.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_def.h)(0x579E5EA4)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cm4.h)(0x579E5EA3)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdint.h)(0x55AF4A52)
-I (..\Drivers\CMSIS\Include\core_cmInstr.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmFunc.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Include\core_cmSimd.h)(0x579E5EA3)
-I (..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x579E5EA3)
-I (..\Drivers\HAL\Inc\Legacy/stm32_hal_legacy.h)(0x579E5EA4)
-I (C:\Tools\Keil_v5\ARM\ARMCC\include\stdio.h)(0x55AF4A52)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_rcc_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_gpio_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_dma_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_cortex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_can.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_eth.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_pwr_ex.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_sd.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_ll_sdmmc.h)(0x579E5EA4)
-I (..\Drivers\HAL\Inc\stm32f4xx_hal_uart.h)(0x579E5EA4)
-I (..\Application\HAL\Inc\stm32f4xx_bsp_driver_sd.h)(0x579E5EA3)

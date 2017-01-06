@@ -32,8 +32,8 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
- 
+  */
+
 #ifndef __CANSPY_PCAP_H_
 #define __CANSPY_PCAP_H_
 
@@ -45,7 +45,7 @@
 
 /* Exported typedefs ---------------------------------------------------------*/
 typedef struct _CANSPY_PCAP_HEADER_GLOBAL{
-	
+
 	uint32_t magic;
 	uint16_t major;
 	uint16_t minor;
@@ -57,7 +57,7 @@ typedef struct _CANSPY_PCAP_HEADER_GLOBAL{
 CANSPY_PCAP_HEADER_GLOBAL;
 
 typedef struct _CANSPY_PCAP_HEADER_RECORD{
-	
+
 	uint32_t ts_sec;
 	uint32_t ts_usec;
 	uint32_t incl_len;

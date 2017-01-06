@@ -36,7 +36,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_sched.h"
 #include "canspy_debug.h"
@@ -62,15 +62,15 @@ bool CANSPY_SCHED_Running = false;
   * @retval None
   */
 void canspy_sched_init(){
-	
+
 	CANSPY_SERVICE_FLAG f;
 	CANSPY_DEVICE_ID d;
-	
+
 	for(f = CANSPY_FLAG_FIRST; f < CANSPY_FLAGS; f++)
 		CANSPY_SCHED_Flags[f] = 0;
-	
+
 	for(d = CANSPY_DEVICE_FIRST; d < CANSPY_DEVICES; d++){
-		
+
 		CANSPY_DEVICE_POINTER(d)->dev_id = CANSPY_NODEVICE;
 		CANSPY_DEVICE_POINTER(d)->dev_func = NULL;
 		CANSPY_DEVICE_POINTER(d)->dev_opt->var_list = NULL;
@@ -98,39 +98,39 @@ void canspy_sched_exec(void){
 	CANSPY_DEVICE_ID d;
 	CANSPY_SERVICE_FLAG f;
 	CANSPY_OPTION_CALL opt_call;
-	
+
 	CANSPY_SCHED_Running = true;
-	
+
 	while(CANSPY_SCHED_Running){
-		
+
 		nomore = -1;
-		
+
 		/* Start scheduling synchrone services until there is no set flags */
 		while(nomore != 0){
-			
+
 			nomore = 0;
 
 			for(f = CANSPY_FLAG_FIRST; f < CANSPY_FLAGS; f++){
-			
+
 				if(CANSPY_SCHED_Flags[f] > 0){
-					
+
 					nomore++;
-					
+
 					for(d = CANSPY_DEVICE_FIRST; d < CANSPY_DEVICES; d++){
-						
+
 						if(CANSPY_DEVICE_ACTIVE(d) && CANSPY_DEVICE_POINTER(d)->svc_sync > 0){
 
 							found_excl = false;
-								
+
 							for(i = 0; i < CANSPY_DEVICE_POINTER(d)->svc_length; i++){
-									
+
 								if(CANSPY_DEVICE_POINTER(d)->svc_list[i].started
 									&& !CANSPY_DEVICE_POINTER(d)->svc_list[i].asynchrone
 									&& (!CANSPY_DEVICE_POINTER(d)->svc_list[i].exclusive || !found_excl)){
-									
+
 									opt_call.svc_ptr = &(CANSPY_DEVICE_POINTER(d)->svc_list[i]);
 									CANSPY_DEVICE_POINTER(d)->svc_list[i].svc_func(f, &opt_call);
-									
+
 									/* Ensure that only the first activated exclusive service is executed */
 									if(CANSPY_DEVICE_POINTER(d)->svc_list[i].exclusive)
 										found_excl = true;
@@ -146,18 +146,18 @@ void canspy_sched_exec(void){
 		}
 
 		CANSPY_SCHED_Interrupt = false;
-		
+
 		/* Start scheduling asynchrone services until there is new set flags */
 		while(!CANSPY_SCHED_Interrupt){
-			
+
 			for(d = CANSPY_DEVICE_FIRST; d < CANSPY_DEVICES && !CANSPY_SCHED_Interrupt; d++){
-					
+
 				if(CANSPY_DEVICE_ACTIVE(d) && CANSPY_DEVICE_POINTER(d)->svc_async > 0 && !CANSPY_SCHED_Interrupt){
-						
+
 					for(i = 0; i < CANSPY_DEVICE_POINTER(d)->svc_length && !CANSPY_SCHED_Interrupt; i++){
-							
+
 						if(CANSPY_DEVICE_POINTER(d)->svc_list[i].started && CANSPY_DEVICE_POINTER(d)->svc_list[i].asynchrone && !CANSPY_SCHED_Interrupt){
-							
+
 							opt_call.svc_ptr = &(CANSPY_DEVICE_POINTER(d)->svc_list[i]);
 							CANSPY_DEVICE_POINTER(d)->svc_list[i].svc_func(CANSPY_FLAGS, &opt_call);
 						}
@@ -180,11 +180,11 @@ void *canspy_sched_internal(CANSPY_SERVICE_FLAG flag, bool reset){
 	static CanRxMsgTypeDef can_dup_buf[CAN2_RX];
 	static void *can_dup_ptr[CAN2_RX] = {&CAN1_Rx_Mess, &CAN2_Rx_Mess};
 	uint16_t old_val;
-	
+
 	if(reset){
-		
+
 		switch(flag){
-			
+
 			case UART_TX:
 			case UART_RX:
 			case UART_BREAK:
@@ -204,7 +204,7 @@ void *canspy_sched_internal(CANSPY_SERVICE_FLAG flag, bool reset){
 				old_val = old_val - 1 - CANSPY_SCHED_Flags[flag];
 				__enable_irq();
 				if(old_val > 0){
-					
+
 					CANSPY_DEBUG_COUNT_Miss[flag - 1] += old_val;
 					CANSPY_DEBUG_ERROR_2(INFO, "%i missed frames from CAN%i", old_val, flag);
 				}
@@ -213,19 +213,19 @@ void *canspy_sched_internal(CANSPY_SERVICE_FLAG flag, bool reset){
 				CANSPY_SCHED_Flags[flag] = 0;
 				break;
 		}
-		
+
 		return NULL;
 	}
 	else{
-		
+
 		switch(flag){
-			
+
 			case ETH_RX:
 				return ETH_Rx_Buf[0];
 			case CAN1_RX:
 			case CAN2_RX:
 				if(!can_dup_set[flag - 1]){
-					
+
 					__disable_irq();
 					memcpy(&(can_dup_buf[flag - 1]), can_dup_ptr[flag - 1], sizeof(can_dup_buf[flag - 1]));
 					can_dup_set[flag - 1] = true;
@@ -244,7 +244,7 @@ void *canspy_sched_internal(CANSPY_SERVICE_FLAG flag, bool reset){
   * @retval The corresponding buffer
   */
 void *canspy_sched_buffer(CANSPY_SERVICE_FLAG flag){
-	
+
 	return canspy_sched_internal(flag, false);
 }
 
@@ -254,6 +254,6 @@ void *canspy_sched_buffer(CANSPY_SERVICE_FLAG flag){
   * @retval None
   */
 void canspy_sched_consume(CANSPY_SERVICE_FLAG flag){
-	
+
 	canspy_sched_internal(flag, true);
 }

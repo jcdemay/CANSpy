@@ -36,7 +36,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_option.h"
 #include "canspy_device.h"
@@ -53,7 +53,7 @@ char *CANSPY_OPTION_ERROR_Unknown = "Unknown option at %08x";
 /** @brief  The strings associated with option ranges.
   */
 char *CANSPY_OPTION_TYPES_Range[OPTION_TYPES] = {
-	
+
 	"[TRUE|FALSE]",
 	"[STRING]",
 	"[INFO|WARN|ERROR|FATAL]",
@@ -68,7 +68,7 @@ char *CANSPY_OPTION_TYPES_Range[OPTION_TYPES] = {
 /** @brief  The length associated with option strings.
   */
 int CANSPY_OPTION_TYPES_Length[OPTION_TYPES] = {
-	
+
 	0,
 	0,
 	0,
@@ -90,49 +90,49 @@ char *CANSPY_OPTION_BOOL_String[] = {"FALSE", "TRUE"};
   * @param  var_name: the name of the option (MUST BE UNIQUE).
   * @param  var_addr: the address of the option variable (MUST BE UNIQUE).
   * @param  var_desc: the description of the option.
-  * @param  var_length: the length needed for var_string (optional) 
+  * @param  var_length: the length needed for var_string (optional)
   * @param  restart: specifies if modification mandates a restart.
   * @retval Exit Status
   */
 int canspy_option_register(CANSPY_OPTION_DESC *opt_ptr, const char *var_name, void *var_addr, const char* var_range, const char *var_desc, int var_length, bool restart){
-	
+
 	int len;
 	CANSPY_OPTION_CMP *var_list = realloc(opt_ptr->var_list, (opt_ptr->var_size + 1) * sizeof(CANSPY_OPTION_CMP));
-	
+
 	if(!var_list){
-		
+
 		CANSPY_DEBUG_ERROR_0(FATAL, CANSPY_MEMORY_ERROR_Alloc);
 		return EXIT_FAILURE;
 	}
-		
+
 	var_list[opt_ptr->var_size].var_id = opt_ptr->var_size;
 	var_list[opt_ptr->var_size].var_name = var_name;
 	var_list[opt_ptr->var_size].var_addr = var_addr;
 	var_list[opt_ptr->var_size].var_range = var_range;
 	var_list[opt_ptr->var_size].var_desc = var_desc;
-	
+
 	if((var_list[opt_ptr->var_size].var_length = var_length) !=0)
 		var_list[opt_ptr->var_size].var_string = malloc(var_length);
 	else
 		var_list[opt_ptr->var_size].var_string = NULL;
-	
+
 	var_list[opt_ptr->var_size].new_value = NULL;
 	var_list[opt_ptr->var_size].restart = restart;
-	
+
 	if((len = strlen(var_name)) > CANSPY_PRINT_MAX_Option)
 		CANSPY_PRINT_MAX_Option = len;
-	
+
 	if((len = strlen(var_range)) > CANSPY_PRINT_MAX_Range)
 		CANSPY_PRINT_MAX_Range = len;
-	
+
 	opt_ptr->var_list = var_list;
 	opt_ptr->var_size++;
-	
+
 	if(var_length == 0 && (len = strlen(var_addr)) > CANSPY_PRINT_MAX_Value)
 		CANSPY_PRINT_MAX_Value = len;
 	else if(var_length > CANSPY_PRINT_MAX_Value)
 		CANSPY_PRINT_MAX_Value = var_length - 1;
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -147,7 +147,7 @@ CANSPY_OPTION_CMP *canspy_option_walk(CANSPY_OPTION_DESC *opt_ptr, CANSPY_OPTION
 
 	CANSPY_OPTION_CMP *next_var;
 	CANSPY_OPTION_CALL opt_call;
-	
+
 	if(opt_ptr == NULL || opt_ptr->var_size <= 0)
 		next_var = NULL;
 	else if(cur_var == NULL)
@@ -156,13 +156,13 @@ CANSPY_OPTION_CMP *canspy_option_walk(CANSPY_OPTION_DESC *opt_ptr, CANSPY_OPTION
 		next_var = NULL;
 	else
 		next_var = &(opt_ptr->var_list[cur_var->var_id + 1]);
-	
+
 	if(opt_func != NULL && next_var != NULL){
-		
+
 		opt_call.var_ptr = next_var;
 		((CANSPY_OPTION_FUNC)opt_func)(OPT_GET, &opt_call);
 	}
-	
+
 	return next_var;
 }
 
@@ -174,60 +174,60 @@ CANSPY_OPTION_CMP *canspy_option_walk(CANSPY_OPTION_DESC *opt_ptr, CANSPY_OPTION
   * @retval The corresponding variable structure
   */
 CANSPY_OPTION_CMP *canspy_option_variable(bool write, char *var_name, char *new_val){
-	
+
 	CANSPY_OPTION_CMP *cur_var = NULL;
 	CANSPY_DEVICE_DESC *cur_dev = NULL;
 	CANSPY_SERVICE_DESC *cur_svc = NULL;
 	CANSPY_OPTION_CALL opt_call;
-	
+
 	while((cur_dev = canspy_device_walk(cur_dev)) != NULL){
-		
+
 		while((cur_var = canspy_option_walk(cur_dev->dev_opt, cur_var, NULL)) != NULL){
-			
+
 			if(strcasecmp(cur_var->var_name, var_name) == 0){
-					
+
 				opt_call.var_ptr = cur_var;
 
 				if(!write)
 					cur_dev->dev_func(DEV_GET, &opt_call);
 				else{
-					
+
 					cur_var->new_value = new_val;
 					cur_dev->dev_func(DEV_SET, &opt_call);
-					
+
 					/* Force the update of 'var_string' */
 					cur_dev->dev_func(DEV_GET, &opt_call);
 				}
-				
+
 				return cur_var;
 			}
 		}
-		
+
 		while((cur_svc = canspy_service_walk(cur_dev, cur_svc)) != NULL){
-			
+
 			while((cur_var = canspy_option_walk(cur_svc->svc_opt, cur_var, NULL)) != NULL){
-				
+
 				if(strcasecmp(cur_var->var_name, var_name) == 0){
-							
+
 					opt_call.var_ptr = cur_var;
 
 					if(!write)
 						cur_svc->svc_func(SVC_GET, &opt_call);
 					else{
-						
+
 						cur_var->new_value = new_val;
 						cur_svc->svc_func(SVC_SET, &opt_call);
-						
+
 						/* Force the update of 'var_string' */
 						cur_svc->svc_func(SVC_GET, &opt_call);
 					}
-					
+
 					return cur_var;
 				}
 			}
 		}
 	}
-	
+
 	return NULL;
 }
 
@@ -239,22 +239,22 @@ CANSPY_OPTION_CMP *canspy_option_variable(bool write, char *var_name, char *new_
   * @retval None
   */
 void canspy_option_bool(void *p1, void *p2, bool set){
-	
+
 	if(set){
-		
+
 		bool *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(strcasecmp(CANSPY_OPTION_BOOL_String[true], *new_str) == 0)
 			*new_val = true;
 		else if(strcasecmp(CANSPY_OPTION_BOOL_String[false], *new_str) == 0)
 			*new_val = false;
 	}
 	else{
-		
+
 		bool *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		if(*cur_val == true)
 			*cur_str = CANSPY_OPTION_BOOL_String[true];
 		else if(*cur_val == false)
@@ -270,20 +270,20 @@ void canspy_option_bool(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_string(void *p1, void *p2, bool set){
-	
+
 	if(set){
-		
+
 		char *new_val = p1;
 		char **new_str = p2;
-		
+
 		strcpy(new_val, *new_str);
-		
+
 	}
 	else{
-		
+
 		char *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		*cur_str = cur_val;
 	}
 }
@@ -296,12 +296,12 @@ void canspy_option_string(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_debug(void *p1, void *p2, bool set){
-	
+
 	if(set){
-		
+
 		CANSPY_DEBUG_LEVEL *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(strcasecmp(CANSPY_DEBUG_LEVEL_String[DBG_INFO], *new_str) == 0)
 			*new_val = DBG_INFO;
 		else if(strcasecmp(CANSPY_DEBUG_LEVEL_String[DBG_WARN], *new_str) == 0)
@@ -312,10 +312,10 @@ void canspy_option_debug(void *p1, void *p2, bool set){
 			*new_val = DBG_FATAL;
 	}
 	else{
-		
+
 		CANSPY_DEBUG_LEVEL *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		if(*cur_val == DBG_INFO)
 			*cur_str = CANSPY_DEBUG_LEVEL_String[DBG_INFO];
 		else if(*cur_val == DBG_WARN)
@@ -335,16 +335,16 @@ void canspy_option_debug(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_macaddr(void *p1, void *p2, bool set){
-	
+
 	uint8_t tmp0, tmp1, tmp2, tmp3, tmp4, tmp5;
-		
+
 	if(set){
-		
+
 		uint8_t *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(sscanf(*new_str, "%02hhx:%02hhx:%02hhx:%02hhx:%02hhx:%02hhx", &tmp0, &tmp1, &tmp2, &tmp3, &tmp4, &tmp5) == 6){
-				
+
 			new_val[0] = tmp0;
 			new_val[1] = tmp1;
 			new_val[2] = tmp2;
@@ -354,10 +354,10 @@ void canspy_option_macaddr(void *p1, void *p2, bool set){
 		}
 	}
 	else{
-		
+
 		uint8_t *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		sprintf(*cur_str, "%02hhx:%02hhx:%02hhx:%02hhx:%02hhx:%02hhx", cur_val[0], cur_val[1], cur_val[2], cur_val[3], cur_val[4], cur_val[5]);
 	}
 }
@@ -370,19 +370,19 @@ void canspy_option_macaddr(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_ethtype(void *p1, void *p2, bool set){
-	
+
 	int tmp0;
-		
+
 	if(set){
-		
+
 		uint16_t *new_val = p1;
 		char **new_str = p2;
-		
+
 		if((tmp0 = strtol(*new_str, NULL, 0)) != 0)
 			*new_val = tmp0;
 	}
 	else{
-		
+
 		uint16_t *cur_val = p1;
 		char **cur_str = p2;
 
@@ -398,12 +398,12 @@ void canspy_option_ethtype(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_ethack(void *p1, void *p2, bool set){
-	
+
 	if(set){
-		
+
 		CANSPY_ETH_ACK *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(strcasecmp(CANSPY_ETH_ACK_String[ACK_NONE], *new_str) == 0)
 			*new_val = ACK_NONE;
 		else if(strcasecmp(CANSPY_ETH_ACK_String[ACK_ECHO], *new_str) == 0)
@@ -412,10 +412,10 @@ void canspy_option_ethack(void *p1, void *p2, bool set){
 			*new_val = ACK_CMD;
 	}
 	else{
-		
+
 		CANSPY_ETH_ACK *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		if(*cur_val == ACK_NONE)
 			*cur_str = CANSPY_ETH_ACK_String[ACK_NONE];
 		else if(*cur_val == ACK_ECHO)
@@ -433,19 +433,19 @@ void canspy_option_ethack(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_prescale(void *p1, void *p2, bool set){
-	
+
 	int tmp0;
-		
+
 	if(set){
-		
+
 		uint16_t *new_val = p1;
 		char **new_str = p2;
-		
+
 		if((tmp0 = canspy_can_prescaler(strtol(*new_str, NULL, 0), false)) != 0)
 			*new_val = tmp0;
 	}
 	else{
-		
+
 		uint16_t *cur_val = p1;
 		char **cur_str = p2;
 
@@ -461,15 +461,15 @@ void canspy_option_prescale(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_canif(void *p1, void *p2, bool set){
-	
+
 	/* In the case of an option, "AUTO" seems to be a better term than "ANY" */
 	static char *can_auto = "AUTO";
-		
+
 	if(set){
-		
+
 		CANSPY_FILTER_CAN *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(strcasecmp(can_auto, *new_str) == 0)
 			*new_val = CAN_ANY;
 		else if(strcasecmp(CANSPY_FILTER_CAN_String[CAN_IF1], *new_str) == 0)
@@ -480,10 +480,10 @@ void canspy_option_canif(void *p1, void *p2, bool set){
 			*new_val = CAN_ALL;
 	}
 	else{
-		
+
 		CANSPY_FILTER_CAN *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		if(*cur_val == CAN_ANY)
 			*cur_str = can_auto;
 		else if(*cur_val == CAN_IF1)
@@ -503,12 +503,12 @@ void canspy_option_canif(void *p1, void *p2, bool set){
   * @retval None
   */
 void canspy_option_action(void *p1, void *p2, bool set){
-	
+
 	if(set){
-		
+
 		CANSPY_FILTER_ACT *new_val = p1;
 		char **new_str = p2;
-		
+
 		if(strcasecmp(CANSPY_FILTER_ACT_String[ACT_DROP], *new_str) == 0)
 			*new_val = ACT_DROP;
 		else if(strcasecmp(CANSPY_FILTER_ACT_String[ACT_ALTR], *new_str) == 0)
@@ -519,10 +519,10 @@ void canspy_option_action(void *p1, void *p2, bool set){
 			*new_val = ACT_ANY;
 	}
 	else{
-		
+
 		CANSPY_FILTER_ACT *cur_val = p1;
 		char **cur_str = p2;
-		
+
 		if(*cur_val == ACT_DROP)
 			*cur_str = CANSPY_FILTER_ACT_String[ACT_DROP];
 		else if(*cur_val == ACT_ALTR)

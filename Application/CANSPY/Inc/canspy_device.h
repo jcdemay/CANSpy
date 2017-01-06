@@ -32,7 +32,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #ifndef __CANSPY_DEVICE_H
 #define __CANSPY_DEVICE_H
@@ -47,7 +47,7 @@
 #include "stm32f4xx_usart.h"
 #include "stm32f4xx_bsp_driver_sd.h"
 #include "canspy_option.h"
- 
+
 /* External typedefs ---------------------------------------------------------*/
 typedef enum _CANSPY_SERVICE_FLAG CANSPY_SERVICE_FLAG;
 
@@ -65,7 +65,7 @@ typedef enum _CANSPY_DEVICE_ID{
 CANSPY_DEVICE_ID;
 
 typedef enum _CANSPY_DEVICE_CALL{
-	
+
 	DEV_SET = OPT_SET,
 	DEV_GET = OPT_GET,
 	DEV_STOP = OPT_STOP,

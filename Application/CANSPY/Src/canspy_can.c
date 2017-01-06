@@ -35,7 +35,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_can.h"
 #include "canspy_eth.h"
@@ -94,21 +94,21 @@ uint16_t match_rule_d_id[] = {0, 0};
   * @retval Exit Status
   */
 int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
-	
+
 	HAL_StatusTypeDef (*pMX_CAN_Init)(void);
 	CanRxMsgTypeDef *pCAN_Rx_Mess;
 	CanTxMsgTypeDef *pCAN_Tx_Mess;
 	CAN_HandleTypeDef *pCAN_Hdl;
 	uint16_t *pCAN_Prescaler;
-	
+
 	if(canspy_can_variables(can, &pMX_CAN_Init, NULL, &pCAN_Rx_Mess, &pCAN_Tx_Mess, &pCAN_Hdl, &pCAN_Prescaler) != EXIT_SUCCESS){
-		
+
 		CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 		return EXIT_FAILURE;
 	}
-	
+
 	if(call == DEV_INIT){
-		
+
 		CANSPY_CANDEV_OPTION(can, "can%i_spd", CANSPY_OPTION_TYPES_Range[OPTION_PRESCALE], CANSPY_OPTION_TYPES_Length[OPTION_PRESCALE],
 			pCAN_Prescaler, "The speed of the CAN%i bus", RESTART);
 		CANSPY_CANDEV_OPTION(can, "can%i_mac", CANSPY_OPTION_TYPES_Range[OPTION_MACADDR], CANSPY_OPTION_TYPES_Length[OPTION_MACADDR],
@@ -119,13 +119,13 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
 			&(silent_fwrd[can - 1]), "Specifies if the CAN%i interface should become silent until the frame is sent", INSTANT);
 	}
 	else if(call == DEV_START){
-		
+
 		if(pMX_CAN_Init() != HAL_OK){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, "Failed to init CAN HAL");
 			return EXIT_FAILURE;
 		}
-		
+
 		pCAN_Hdl->pRxMsg = pCAN_Rx_Mess;
 		pCAN_Hdl->pTxMsg = pCAN_Tx_Mess;
 		pCAN_Rx_Mess->FIFONumber = CAN_FIFO0;
@@ -133,10 +133,10 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
 		while(HAL_CAN_Receive_IT(pCAN_Hdl, CAN_FIFO0) != HAL_OK);
 	}
 	else if(call == DEV_STOP){
-		
+
 		if(HAL_CAN_DeInit(pCAN_Hdl) != HAL_OK)
 			return EXIT_FAILURE;
-		
+
 		/* Dirty hack to deal with CAN clocks dependency */
 		__CAN1_CLK_ENABLE();
 		__CAN2_CLK_ENABLE();
@@ -158,7 +158,7 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
 		}
 	}
 	else if(call == DEV_SET){
-		
+
 		if(CANSPY_OPTION_CMP(pCAN_Prescaler))
 			CANSPY_OPTION_SET(prescale, pCAN_Prescaler);
 		else if(CANSPY_OPTION_CMP(&(CANSPY_ETH_Mac[can])))
@@ -166,14 +166,14 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
 		else if(CANSPY_OPTION_CMP(&(CANSPY_ETH_Type[can])))
 			CANSPY_OPTION_SET(ethtype, &(CANSPY_ETH_Type[can]));
 		else if(CANSPY_OPTION_CMP(&(silent_fwrd[can - 1]))){
-			
+
 			CANSPY_OPTION_SET(bool, &(silent_fwrd[can - 1]));
-			
+
 			/* If this option is no longer true, make sure the corresponding device is not in a silence state */
 			if(!silent_fwrd[can - 1]){
-				
+
 				if(canspy_can_variables(can, NULL, NULL, NULL, NULL, &pCAN_Hdl, NULL) != EXIT_SUCCESS){
-		
+
 					CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 					return EXIT_FAILURE;
 				}
@@ -192,7 +192,7 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
 		CANSPY_DEBUG_ERROR_1(WARN, CANSPY_DEVICE_ERROR_Unknown, call);
 		return EXIT_FAILURE;
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -203,7 +203,7 @@ int canspy_can_device(uint8_t can, CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *
   * @retval None
   */
 int canspy_can_device1(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
-	
+
 	return canspy_can_device(CAN1_IF, call, opt);
 }
 
@@ -214,7 +214,7 @@ int canspy_can_device1(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
   * @retval None
   */
 int canspy_can_device2(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
-	
+
 	return canspy_can_device(CAN2_IF, call, opt);
 }
 
@@ -225,7 +225,7 @@ int canspy_can_device2(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt){
   * @retval None
   */
 void canspy_can_silence(CAN_HandleTypeDef *pCAN_Hdl, bool silent){
-	
+
 	if(!silent && pCAN_Hdl->Init.Mode == CAN_MODE_SILENT){
 
 		pCAN_Hdl->Init.Mode = CAN_MODE_NORMAL;
@@ -244,27 +244,27 @@ void canspy_can_silence(CAN_HandleTypeDef *pCAN_Hdl, bool silent){
   * @retval Handled code
   */
 int canspy_can_handler_rx(uint8_t can_if){
-	
+
 	CANSPY_DEBUG_COUNT_Rx[can_if - 1]++;
 	CANSPY_CAN_Match[can_if - 1] = ACT_ANY;
-	
+
 	if(can_if == CAN1_IF){
-		
+
 		if(silent_fwrd[CAN1_IF - 1])
 			canspy_can_silence(&hcan1, true);
-		
+
 		CANSPY_SCHED_SIGNAL(CAN1_RX);
 	}
 	else if(can_if == CAN2_IF){
 
 		if(silent_fwrd[CAN2_IF - 1])
 			canspy_can_silence(&hcan2, true);
-		
+
 		CANSPY_SCHED_SIGNAL(CAN2_RX);
 	}
 	else
 		CANSPY_DEBUG_ERROR_0(ERROR, "Wrong CAN interface");
-	
+
 	return 0;
 }
 
@@ -274,9 +274,9 @@ int canspy_can_handler_rx(uint8_t can_if){
   * @retval Handled code
   */
 int canspy_can_handler_tx(uint8_t can_if){
-	
+
 	CANSPY_DEBUG_COUNT_Tx[can_if - 1]++;
-	
+
 	return 0;
 }
 
@@ -291,7 +291,7 @@ int canspy_can_handler_tx(uint8_t can_if){
   * @retval Exit Status
   */
 int canspy_can_variables(uint8_t can, HAL_StatusTypeDef (**ppMX_CAN_Init)(void), CANSPY_SERVICE_FLAG *pCAN_Rx_Flag, CanRxMsgTypeDef **ppCAN_Rx_Mess, CanTxMsgTypeDef **ppCAN_Tx_Mess, CAN_HandleTypeDef **ppCAN_Hdl, uint16_t **ppCAN_Prescaler){
-	
+
 	if(can == CAN1_IF){
 
 		if(ppMX_CAN_Init != NULL)
@@ -299,45 +299,45 @@ int canspy_can_variables(uint8_t can, HAL_StatusTypeDef (**ppMX_CAN_Init)(void),
 
 		if(pCAN_Rx_Flag != NULL)
 			*pCAN_Rx_Flag = CAN1_RX;
-		
+
 		if(ppCAN_Rx_Mess != NULL)
 			*ppCAN_Rx_Mess = &CAN1_Rx_Mess;
-		
+
 		if(ppCAN_Tx_Mess != NULL)
 			*ppCAN_Tx_Mess = &CAN1_Tx_Mess;
-		
+
 		if(ppCAN_Hdl != NULL)
 			*ppCAN_Hdl = &hcan1;
-		
+
 		if(ppCAN_Prescaler != NULL)
 			*ppCAN_Prescaler = &CAN1_Prescaler;
 	}
 	else if(can == CAN2_IF){
-		
+
 		if(ppMX_CAN_Init != NULL)
 			*ppMX_CAN_Init = MX_CAN2_Init;
-		
+
 		if(pCAN_Rx_Flag != NULL)
 			*pCAN_Rx_Flag = CAN2_RX;
-		
+
 		if(ppCAN_Rx_Mess != NULL)
 			*ppCAN_Rx_Mess = &CAN2_Rx_Mess;
-		
+
 		if(ppCAN_Tx_Mess != NULL)
 			*ppCAN_Tx_Mess = &CAN2_Tx_Mess;
-		
+
 		if(ppCAN_Hdl != NULL)
 			*ppCAN_Hdl = &hcan2;
-		
+
 		if(ppCAN_Prescaler != NULL)
 			*ppCAN_Prescaler = &CAN2_Prescaler;
 	}
 	else{
-		
+
 		CANSPY_DEBUG_ERROR_1(ERROR, "%i: unknown CAN interface", can);
 		return EXIT_FAILURE;
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -347,27 +347,27 @@ int canspy_can_variables(uint8_t can, HAL_StatusTypeDef (**ppMX_CAN_Init)(void),
   * @retval Prescaler or bitrate
   */
 uint16_t canspy_can_prescaler(uint16_t val, bool reverse){
-	
+
 	int s, d;
 	uint16_t bitrate_list[][2] = {{2, 1000}, {4, 500}, {8, 250}, {16, 125}};
-	
+
 	if(reverse){
-		
+
 		s = 0;
 		d = 1;
 	}
 	else{
-		
+
 		s = 1;
 		d = 0;
 	}
-	
+
 	for(int i = 0; i < sizeof(bitrate_list) / sizeof(*bitrate_list); i++){
-		
+
 		if(bitrate_list[i][s] == val)
 			return bitrate_list[i][d];
 	}
-	
+
 	return 0;
 }
 
@@ -382,29 +382,29 @@ void canspy_can_wrap(SOCKETCAN *pcan_frame, CanRxMsgTypeDef *pRxMess, bool netwo
 
 	/* Zeroing the initial frame */
 	memset(pcan_frame, 0, sizeof(*pcan_frame));
-	
+
 	/* Setting the header */
 	if(pRxMess->IDE == CAN_ID_EXT){
-		
+
 		pcan_frame->id = pRxMess->ExtId;
 		pcan_frame->id |= SOCKETCAN_EFF;
 	}
 	else
 		pcan_frame->id = pRxMess->StdId;
-	
+
 	if(pRxMess->RTR == CAN_RTR_REMOTE)
 		pcan_frame->id |= SOCKETCAN_RTR;
-	
+
 	/*if(false) //TODO: handle error frame
 		pcan_frame->id |= SOCKETCAN_ERR;*/
-	
+
 	/* Convert from host to network byte order if specified */
 	if(network)
 		pcan_frame->id = htonl(pcan_frame->id);
-	
+
 	/* Copying data length code*/
 	pcan_frame->dlc = pRxMess->DLC;
-	
+
 	/* copying data if not RTR */
 	if(pRxMess->RTR == CAN_RTR_DATA)
 		memcpy(pcan_frame->data, pRxMess->Data, pRxMess->DLC);
@@ -418,36 +418,36 @@ void canspy_can_wrap(SOCKETCAN *pcan_frame, CanRxMsgTypeDef *pRxMess, bool netwo
   * @retval None
   */
 void canspy_can_unwrap(CanRxMsgTypeDef *pRxMess, SOCKETCAN *pcan_frame, bool network){
-	
+
 	uint32_t tmp_id = pcan_frame->id;
-	
+
 	/* Convert from network to host byte order if specified */
 	if(network)
 		tmp_id = ntohl(tmp_id);
-	
+
 	/* Getting the header */
 	if(tmp_id & SOCKETCAN_EFF){
-		
+
 		pRxMess->StdId = 0;
 		pRxMess->ExtId = tmp_id & SOCKETCAN_MASK;
 		pRxMess->IDE = CAN_ID_EXT;
 		return;
 	}
 	else{
-		
+
 		pRxMess->ExtId = 0;
 		pRxMess->StdId = tmp_id & SOCKETCAN_MASK;
 		pRxMess->IDE = CAN_ID_STD;
 	}
-	
+
 	if(tmp_id & SOCKETCAN_RTR)
 		pRxMess->RTR = CAN_RTR_REMOTE;
 	else
 		pRxMess->RTR = CAN_RTR_DATA;
-	
+
 	/* Copying data length code*/
 	pRxMess->DLC = pcan_frame->dlc;
-	
+
 	/* copying data if not RTR */
 	if(pRxMess->RTR == CAN_RTR_DATA)
 		memcpy(pRxMess->Data, pcan_frame->data, pcan_frame->dlc);
@@ -456,12 +456,12 @@ void canspy_can_unwrap(CanRxMsgTypeDef *pRxMess, SOCKETCAN *pcan_frame, bool net
 /**
   * @brief  Rewrap a SocketCAN structure with network byte order conversion.
   * @param  pcan_frame: a pointer to the SocketCAN structure to rewrap.
-  * @retval The structure provided as input. 
+  * @retval The structure provided as input.
   */
 SOCKETCAN *canspy_can_rewrap(SOCKETCAN *pcan_frame){
-	
+
 	pcan_frame->id = ntohl(pcan_frame->id);
-	
+
 	return pcan_frame;
 }
 
@@ -475,40 +475,40 @@ SOCKETCAN *canspy_can_rewrap(SOCKETCAN *pcan_frame){
   * @retval Exit Status
   */
 int canspy_can_send(bool async, CANSPY_DEVICE_ID CanDeviceId, CAN_HandleTypeDef *pCAN_Hdl, CanTxMsgTypeDef *pCAN_Tx_Mess, CanRxMsgTypeDef *pCANS_Rx_Mess){
-	
+
 	bool silent_mode = false;
 	HAL_StatusTypeDef res;
-	
+
 	if(!CANSPY_DEVICE_ACTIVE(CanDeviceId))
 		return EXIT_FAILURE;
-	
+
 	if(pCANS_Rx_Mess != NULL){
-	
+
 		pCAN_Tx_Mess->StdId = pCANS_Rx_Mess->StdId;
 		pCAN_Tx_Mess->ExtId = pCANS_Rx_Mess->ExtId;
 		pCAN_Tx_Mess->IDE = pCANS_Rx_Mess->IDE;
 		pCAN_Tx_Mess->RTR = pCANS_Rx_Mess->RTR;
 		pCAN_Tx_Mess->DLC = pCANS_Rx_Mess->DLC;
-		
+
 		memcpy(pCAN_Tx_Mess->Data, pCANS_Rx_Mess->Data, pCANS_Rx_Mess->DLC);
 	}
-	
+
 	if(pCAN_Hdl->Init.Mode == CAN_MODE_SILENT){
 
 		canspy_can_silence(pCAN_Hdl, false);
 		silent_mode = true;
 	}
-	
+
 	pCAN_Hdl->pTxMsg = pCAN_Tx_Mess;
-	
+
 	if(async)
 		while((res = HAL_CAN_Transmit_IT(pCAN_Hdl)) == HAL_BUSY);
 	else
 		while((res = HAL_CAN_Transmit(pCAN_Hdl, CAN_TX_TIMEOUT)) == HAL_BUSY);
-	
+
 	if(silent_mode)
 		canspy_can_silence(pCAN_Hdl, true);
-	
+
 	if(res != HAL_OK){
 
 		CANSPY_DEBUG_ERROR_1(ERROR, "Failed to transmit CAN frames: %i", res);
@@ -530,20 +530,20 @@ int canspy_can_send(bool async, CANSPY_DEVICE_ID CanDeviceId, CAN_HandleTypeDef 
   * @retval None
   */
 void canspy_can_dummy(bool sync, CANSPY_DEVICE_ID CanDeviceId, CAN_HandleTypeDef *pCAN_Hdl, CanTxMsgTypeDef *pCAN_Tx_Mess, CanRxMsgTypeDef *pCANS_Rx_Mess){
-	
+
 	CanTxMsgTypeDef TMP_Tx_Mess;
-	
+
 	if(pCANS_Rx_Mess == NULL || pCANS_Rx_Mess->RTR == CAN_RTR_REMOTE)
 		return;
-	
+
 	TMP_Tx_Mess.StdId = pCANS_Rx_Mess->StdId;
 	TMP_Tx_Mess.ExtId = pCANS_Rx_Mess->ExtId;
 	TMP_Tx_Mess.IDE = pCANS_Rx_Mess->IDE;
 	TMP_Tx_Mess.RTR = pCANS_Rx_Mess->RTR;
 	TMP_Tx_Mess.DLC = pCANS_Rx_Mess->DLC;
-	
+
 	memset(TMP_Tx_Mess.Data, 0, pCANS_Rx_Mess->DLC);
-	
+
 	canspy_can_send(sync, CanDeviceId, pCAN_Hdl, &TMP_Tx_Mess, NULL);
 }
 
@@ -556,7 +556,7 @@ void canspy_can_dummy(bool sync, CANSPY_DEVICE_ID CanDeviceId, CAN_HandleTypeDef
   * @retval Exit Status
   */
 int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
-	
+
 	CANSPY_SERVICE_FLAG CAND_Rx_Flag;
 	CanTxMsgTypeDef *pCAND_Tx_Mess;
 	CAN_HandleTypeDef *pCAND_Hdl;
@@ -566,9 +566,9 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 	CANSPY_FILTER_ACT *cur_act;
 
 	static CANSPY_FILTER_ACT def_act[CAN2_IF] = {ACT_DROP, ACT_DROP};
-	
+
 	if(flag == SVC_INIT){
-		
+
 		CANSPY_CANSVC_OPTION(can_s, "flt%i_rul", "[FILTER COMMAND]", 0,
 			&fil_can, "The list of rules used to filter CAN%i frames", INSTANT);
 		CANSPY_CANSVC_OPTION(can_s, "flt%i_def", CANSPY_OPTION_TYPES_Range[OPTION_ACTION], CANSPY_OPTION_TYPES_Length[OPTION_ACTION],
@@ -577,15 +577,15 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 			&(dummy_drop[can_s - 1]), "Specifies if a dummy frame should be sent when dropping a frame from CAN%i", INSTANT);
 	}
 	else if(flag == SVC_START){
-		
+
 		filtered_forwarding[can_d - 1] = true;
 	}
 	else if(flag == SVC_STOP){
-		
+
 		filtered_forwarding[can_d - 1] = false;
-		
+
 		if(canspy_can_variables(can_s, NULL, NULL, NULL, NULL, &pCANS_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 			return EXIT_FAILURE;
 		}
@@ -593,7 +593,7 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 		canspy_can_silence(pCANS_Hdl, false);
 	}
 	else if(flag == SVC_GET){
-		
+
 		if(CANSPY_OPTION_CMP(&(def_act[can_s - 1])))
 			CANSPY_OPTION_GET(action, &(def_act[can_s - 1]));
 		else if(CANSPY_OPTION_CMP(&(dummy_drop[can_s - 1])))
@@ -602,11 +602,11 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 			CANSPY_OPTION_STR = "N/A";
 	}
 	else if(flag == SVC_SET){
-		
+
 		if(CANSPY_OPTION_CMP(&(def_act[can_s - 1]))){
-			
+
 			CANSPY_OPTION_SET(action, &(def_act[can_s - 1]));
-			
+
 			/* Only DROP and FWRD are allowed as the default action */
 			if(def_act[can_s - 1] != ACT_DROP)
 				def_act[can_s - 1] = ACT_FWRD;
@@ -615,27 +615,27 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 			CANSPY_OPTION_SET(bool, &(dummy_drop[can_s - 1]));
 	}
 	else if(flag == can_s){
-	
+
 		if(canspy_can_variables(can_d, NULL, &CAND_Rx_Flag, NULL, &pCAND_Tx_Mess, &pCAND_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 			return EXIT_FAILURE;
 		}
-			
+
 		if((can_rx = canspy_sched_buffer(flag)) == NULL){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Buffer);
 			return EXIT_FAILURE;
 		}
-		
+
 		cur_rul = NULL;
-		
-		while((cur_rul = canspy_filter_walk(&fil_can, cur_rul)) != NULL)	
+
+		while((cur_rul = canspy_filter_walk(&fil_can, cur_rul)) != NULL)
 			if(canspy_filter_match(can_s, cur_rul, can_rx) == EXIT_SUCCESS)
 				break;
-			
+
 		if(cur_rul != NULL){
-			
+
 			cur_act = &(cur_rul->can_act);
 #ifdef CANSPY_DEBUG_FILTER
 			match_rule_s_id[can_s - 1] = cur_rul->rul_id + 1;
@@ -643,18 +643,18 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 #endif
 		}
 		else{
-			
+
 			cur_act = &(def_act[can_d - 1]);
 #ifdef CANSPY_DEBUG_FILTER
 			match_rule_s_id[can_s - 1] = 0;
 			match_rule_d_id[can_d - 1] = 0;
 #endif
 		}
-		
+
 		CANSPY_CAN_Match[can_s - 1] = *cur_act;
 
 		switch(*cur_act){
-			
+
 			case ACT_DROP:
 				CANSPY_DEBUG_COUNT_Drop[can_s - 1]++;
 #ifdef CANSPY_DEBUG_FILTER
@@ -665,7 +665,7 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 				break;
 			case ACT_ALTR:
 				if(canspy_filter_alter(cur_rul, pCAND_Tx_Mess, can_rx) == EXIT_SUCCESS){
-					
+
 					CANSPY_DEBUG_COUNT_Altr[can_s - 1]++;
 					can_rx = NULL;
 #ifdef CANSPY_DEBUG_FILTER
@@ -684,13 +684,13 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 #ifdef CANSPY_DEBUG_FILTER
 				CANSPY_SCHED_SIGNAL(FWRD_CAN + can_d);
 #endif
-				break;			
+				break;
 		}
-		
+
 		if(silent_fwrd[flag - 1]){
-			
+
 			if(canspy_can_variables(can_s, NULL, NULL, NULL, NULL, &pCANS_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 				CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 				return EXIT_FAILURE;
 			}
@@ -698,7 +698,7 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 			canspy_can_silence(pCANS_Hdl, false);
 		}
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -709,7 +709,7 @@ int canspy_can_filter(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
   * @retval None
   */
 int canspy_can_filter1(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
-	
+
 	return canspy_can_filter(CAN1_IF, CAN2_IF, flag, opt);
 }
 
@@ -720,7 +720,7 @@ int canspy_can_filter1(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
   * @retval None
   */
 int canspy_can_filter2(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
-	
+
 	return canspy_can_filter(CAN2_IF, CAN1_IF, flag, opt);
 }
 
@@ -733,17 +733,17 @@ int canspy_can_filter2(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
   * @retval Exit Status
   */
 int canspy_can_forward(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
-	
+
 	CANSPY_SERVICE_FLAG CAND_Rx_Flag;
 	CanTxMsgTypeDef *pCAND_Tx_Mess;
 	CAN_HandleTypeDef *pCANS_Hdl;
 	CAN_HandleTypeDef *pCAND_Hdl;
 	CanRxMsgTypeDef *can_rx;
-	
+
 	if(flag == SVC_STOP){
 
 		if(canspy_can_variables(can_s, NULL, NULL, NULL, NULL, &pCANS_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 			return EXIT_FAILURE;
 		}
@@ -751,25 +751,25 @@ int canspy_can_forward(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, C
 		canspy_can_silence(pCANS_Hdl, false);
 	}
 	else if(flag == can_s){
-	
+
 		if(canspy_can_variables(can_d, NULL, &CAND_Rx_Flag, NULL, &pCAND_Tx_Mess, &pCAND_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 			return EXIT_FAILURE;
 		}
-			
+
 		if((can_rx = canspy_sched_buffer(flag)) == NULL){
-			
+
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Buffer);
 			return EXIT_FAILURE;
 		}
-		
+
 		canspy_can_send(ASYNC, (CANSPY_DEVICE_ID)CAND_Rx_Flag, pCAND_Hdl, pCAND_Tx_Mess, can_rx);
-		
+
 		if(silent_fwrd[flag - 1]){
-			
+
 			if(canspy_can_variables(can_s, NULL, NULL, NULL, NULL, &pCANS_Hdl, NULL) != EXIT_SUCCESS){
-			
+
 				CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 				return EXIT_FAILURE;
 			}
@@ -783,7 +783,7 @@ int canspy_can_forward(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, C
 		CANSPY_SCHED_SIGNAL(FWRD_CAN + can_d);
 #endif
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 
@@ -818,18 +818,18 @@ int canspy_can_forward2(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
   * @retval Exit Status
   */
 int canspy_can_inject(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
-	
+
 	CANSPY_SERVICE_FLAG CAND_Rx_Flag;
 	CanRxMsgTypeDef Temp_Rx_Mess;
 	CanTxMsgTypeDef *pCAND_Tx_Mess;
 	CAN_HandleTypeDef *pCAND_Hdl;
-		
+
 	if(flag == SVC_INIT){
-		
+
 		CANSPY_INJ_Services[can_s] = opt->svc_ptr;
 	}
 	else if(flag == INJ_ETH && (CANSPY_INJ_ETH_If == can_d || CANSPY_INJ_ETH_If == CANA_IF)){
-		
+
 		if(canspy_can_variables(can_d, NULL, &CAND_Rx_Flag, NULL, &pCAND_Tx_Mess, &pCAND_Hdl, NULL) != EXIT_SUCCESS){
 
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
@@ -839,26 +839,26 @@ int canspy_can_inject(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 		canspy_can_unwrap(&Temp_Rx_Mess, &CANSPY_INJ_ETH_Sock, CANSPY_INJ_ETH_Async);
 		canspy_can_send(SYNC, (CANSPY_DEVICE_ID)CAND_Rx_Flag, pCAND_Hdl, pCAND_Tx_Mess, &Temp_Rx_Mess);
 		CANSPY_DEBUG_COUNT_Inject[can_d - 1]++;
-		
+
 		if(CANSPY_INJ_ETH_Ack == ACK_ECHO)
 			canspy_eth_send(ETH_Tx_Buf[0], &CANSPY_INJ_ETH_Sock, sizeof(CANSPY_INJ_ETH_Sock), CANSPY_ETH_Mac[can_d], CANSPY_ETH_Mac[ETH_BROADCAST], CANSPY_ETH_Type[can_d], false);
 		else if(CANSPY_INJ_ETH_Ack == ACK_CMD)
 			canspy_eth_send(ETH_Tx_Buf[0], "ACK", 3, CANSPY_ETH_Mac[ETH_IF], CANSPY_ETH_Mac[ETH_BROADCAST], CANSPY_ETH_Type[ETH_IF], false);
 	}
 	else if(flag == INJ_SVC && (CANSPY_INJ_SVC_If == can_d || CANSPY_INJ_SVC_If == CANA_IF)){
-		
+
 		if(canspy_can_variables(can_d, NULL, &CAND_Rx_Flag, NULL, &pCAND_Tx_Mess, &pCAND_Hdl, NULL) != EXIT_SUCCESS){
 
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
 			return EXIT_FAILURE;
 		}
-		
+
 		canspy_can_unwrap(&Temp_Rx_Mess, &CANSPY_INJ_SVC_Sock, CANSPY_INJ_SVC_Async);
 		canspy_can_send(SYNC, (CANSPY_DEVICE_ID)CAND_Rx_Flag, pCAND_Hdl, pCAND_Tx_Mess, &Temp_Rx_Mess);
 		CANSPY_DEBUG_COUNT_Inject[can_d - 1]++;
 	}
 	else if(flag == INJ_UART && (CANSPY_INJ_UART_If == can_d || CANSPY_INJ_UART_If == CANA_IF)){
-		
+
 		if(canspy_can_variables(can_d, NULL, &CAND_Rx_Flag, NULL, &pCAND_Tx_Mess, &pCAND_Hdl, NULL) != EXIT_SUCCESS){
 
 			CANSPY_DEBUG_ERROR_0(ERROR, CANSPY_CAN_ERROR_Variable);
@@ -869,7 +869,7 @@ int canspy_can_inject(uint8_t can_s, uint8_t can_d, CANSPY_SERVICE_FLAG flag, CA
 		canspy_can_send(SYNC, (CANSPY_DEVICE_ID)CAND_Rx_Flag, pCAND_Hdl, pCAND_Tx_Mess, &Temp_Rx_Mess);
 		CANSPY_DEBUG_COUNT_Inject[can_d - 1]++;
 	}
-	
+
 	return EXIT_SUCCESS;
 }
 

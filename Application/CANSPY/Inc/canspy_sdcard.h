@@ -32,8 +32,8 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
- 
+  */
+
 #ifndef __CANSPY_SDCARD_H_
 #define __CANSPY_SDCARD_H_
 
@@ -47,7 +47,7 @@
 
 /* External typedefs ---------------------------------------------------------*/
 typedef struct _CANSPY_SDCARD_FIL{
-	
+
 	FIL fd;
 	UINT buf_size;
 	uint8_t *buf_ptr;	/* NULL when unbuffered */

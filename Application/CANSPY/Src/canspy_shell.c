@@ -36,7 +36,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_shell.h"
 #include "canspy_uart.h"
@@ -70,9 +70,9 @@ int canspy_shell_register(CANSPY_SHELL_PROC address, const char *name, const cha
 	CANSPY_SHELL_CMD *cmd_list;
 
 	cmd_list = realloc(CANSPY_SHELL_Commands.list, (CANSPY_SHELL_Commands.size + 1) * sizeof(CANSPY_SHELL_CMD));
-	
+
 	if(!cmd_list){
-		
+
 		CANSPY_DEBUG_ERROR_0(FATAL, CANSPY_MEMORY_ERROR_Alloc);
 		return EXIT_FAILURE;
 	}
@@ -84,10 +84,10 @@ int canspy_shell_register(CANSPY_SHELL_PROC address, const char *name, const cha
 	cmd_list[CANSPY_SHELL_Commands.size].dev_id = dev_id;
 	CANSPY_SHELL_Commands.list = cmd_list;
 	CANSPY_SHELL_Commands.size++;
-	
+
 	if((len = strlen(name)) > CANSPY_PRINT_MAX_Command)
 		CANSPY_PRINT_MAX_Command = len;
-	
+
 	CANSPY_DEBUG_COMMAND(name, address);
 
 	return EXIT_SUCCESS;
@@ -167,7 +167,7 @@ int canspy_shell_parse(char *command, int *p_argc, char **p_argv){
 		while(current_char != ' ' && current_char != '\0' && current_char != '\t');
 
 		if(current_char != '\0'){
-		
+
 			if(p_args != NULL)
 				*(p_args - 1) = '\0';
 		}
@@ -196,16 +196,16 @@ int canspy_shell_parse(char *command, int *p_argc, char **p_argv){
 		(*p_argc)++;
 
 		while(1){
-		
+
 			copy_char = 1;
 			number_of_slashes = 0;
-		
+
 			while(*current_pointer == '\\'){
-		
+
 				current_pointer++;
 				number_of_slashes++;
 			}
-	
+
 			if(*current_pointer == '\"'){
 
 				if(number_of_slashes % 2 == 0){
@@ -225,7 +225,7 @@ int canspy_shell_parse(char *command, int *p_argc, char **p_argv){
 						inside_quote = 1;
 					}
 				}
-		
+
 				number_of_slashes /= 2;
 			}
 
@@ -253,7 +253,7 @@ int canspy_shell_parse(char *command, int *p_argc, char **p_argv){
 
 				byte_counter++;
 			}
-		
+
 			current_pointer++;
 		}
 
@@ -272,7 +272,7 @@ int canspy_shell_parse(char *command, int *p_argc, char **p_argv){
 		*p_argv++ = NULL;
 
 	memory_size = (((*p_argc) + 1) * sizeof(char *)) + ((byte_counter + 1) * sizeof(char));
-	
+
 	return memory_size;
 }
 
@@ -293,12 +293,12 @@ int canspy_shell_execute(char *command){
 	n_size = canspy_shell_parse(command, &n_argc, NULL);
 
 	if(n_size <= 0){
-		
+
 		CANSPY_DEBUG_ERROR_0(ERROR, "Invalid command line");
 		return EXIT_FAILURE;
 	}
 	else{
-		
+
 		char b_argv[n_size];
 		char **n_argv;
 
@@ -316,17 +316,17 @@ int canspy_shell_execute(char *command){
 					if(strncmp(CANSPY_SHELL_Commands.list[i].name, n_argv[0], CANSPY_PRINT_MAX_Command) == 0){
 
 						if(CANSPY_SHELL_Commands.list[i].dev_id != CANSPY_NODEVICE && !CANSPY_DEVICE_POINTER(CANSPY_SHELL_Commands.list[i].dev_id)->powered){
-							
+
 							canspy_print_format_line(CANSPY_HANDLE_UART, "%s device not started", CANSPY_DEVICE_POINTER(CANSPY_SHELL_Commands.list[i].dev_id)->dev_name);
 							return EXIT_FAILURE;
 						}
-												
+
 						CANSPY_SHELL_Commands.list[i].address(n_argc, n_argv);
 						retval = EXIT_SUCCESS;
 						break;
 					}
 				}
-				
+
 				if(retval != EXIT_SUCCESS)
 					canspy_print_format_line(CANSPY_HANDLE_UART, "Unknown command: %s", n_argv[0]);
 			}
@@ -340,6 +340,6 @@ int canspy_shell_execute(char *command){
   * @retval Exit Status
   */
 int canspy_shell_prompt(void){
-	
+
 	return CANSPY_UART_STATIC_STRING(CANSPY_SHELL_PROMPT);
 }

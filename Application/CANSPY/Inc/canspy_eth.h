@@ -32,8 +32,8 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
- 
+  */
+
 #ifndef __CANSPY_ETH_H_
 #define __CANSPY_ETH_H_
 
@@ -47,7 +47,7 @@
 
 /* Exported typedefs ---------------------------------------------------------*/
 typedef enum _CANSPY_ETH_ACK{
-	
+
 	ACK_NONE,
 	ACK_ECHO,
 	ACK_CMD,

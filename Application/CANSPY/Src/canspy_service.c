@@ -37,7 +37,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_service.h"
 #include "canspy_device.h"
@@ -64,13 +64,13 @@ int canspy_service_register(CANSPY_DEVICE_ID dev_id, CANSPY_SERVICE_FUNC svc_fun
 
 	dev_ptr = CANSPY_DEVICE_POINTER(dev_id);
 	svc_list = realloc(dev_ptr->svc_list, (dev_ptr->svc_length + 1) * sizeof(CANSPY_SERVICE_DESC));
-	
+
 	if(!svc_list){
-		
+
 		CANSPY_DEBUG_ERROR_0(FATAL, CANSPY_MEMORY_ERROR_Alloc);
 		return EXIT_FAILURE;
 	}
-		
+
 	opt_call.svc_ptr = &(svc_list[dev_ptr->svc_length]);
 
 	svc_list[dev_ptr->svc_length].dev_ptr = dev_ptr;
@@ -86,24 +86,24 @@ int canspy_service_register(CANSPY_DEVICE_ID dev_id, CANSPY_SERVICE_FUNC svc_fun
 	svc_list[dev_ptr->svc_length].started = false;
 	dev_ptr->svc_list = svc_list;
 	dev_ptr->svc_length++;
-	
+
 	if(async)
 		svc_list[dev_ptr->svc_length].exclusive = false;
-	
+
 	if((len = strlen(svc_name)) > CANSPY_PRINT_MAX_Service)
 		CANSPY_PRINT_MAX_Service = len;
 
 	if(svc_func != NULL)
 		svc_list[dev_ptr->svc_length - 1].svc_func(SVC_INIT, &opt_call);
-	
+
 	if(start){
 
 		if(canspy_service_start(&(svc_list[dev_ptr->svc_length - 1]), CANSPY_NODEVICE, NULL, NULL) != EXIT_SUCCESS)
 			CANSPY_DEBUG_ERROR_1(ERROR, "%s: failed to start service", svc_name);
 	}
-	
+
 	CANSPY_DEBUG_SERVICE(&(svc_list[dev_ptr->svc_length - 1]));
-	
+
 	if(dev_id == CANSPY_UART && svc_func != NULL)
 		svc_list[dev_ptr->svc_length - 1].svc_func(SVC_POST, &opt_call);
 
@@ -122,17 +122,17 @@ int canspy_service_start(CANSPY_SERVICE_DESC *svc_ptr, CANSPY_DEVICE_ID dev_id, 
 
 	if(svc_ptr == NULL)
 		svc_ptr = canspy_service_find(dev_id, svc_name, svc_func);
-	
+
 	if(svc_ptr != NULL && CANSPY_DEVICE_ACTIVE(svc_ptr->dev_ptr->dev_id) && svc_ptr->started == false){
-							
+
 		if(svc_ptr->svc_func(SVC_START, NULL) != EXIT_SUCCESS){
-			
+
 			svc_ptr->svc_func(SVC_STOP, NULL);
 			return EXIT_FAILURE;
 		}
 
 		svc_ptr->started = true;
-		
+
 		if(svc_ptr->asynchrone)
 			CANSPY_DEVICE_POINTER(svc_ptr->dev_ptr->dev_id)->svc_async++;
 		else
@@ -143,7 +143,7 @@ int canspy_service_start(CANSPY_SERVICE_DESC *svc_ptr, CANSPY_DEVICE_ID dev_id, 
 
 	return EXIT_FAILURE;
 }
-	
+
 /**
   * @brief  Stop a registered service.
   * @param  svc_ptr: a pointer to the service structure (optional).
@@ -156,14 +156,14 @@ int canspy_service_stop(CANSPY_SERVICE_DESC *svc_ptr, CANSPY_DEVICE_ID dev_id, c
 
 	if(svc_ptr == NULL)
 		svc_ptr = canspy_service_find(dev_id, svc_name, svc_func);
-	
+
 	if(svc_ptr != NULL && CANSPY_DEVICE_ACTIVE(svc_ptr->dev_ptr->dev_id) && svc_ptr->started == true){
-		
+
 		if(svc_ptr->asynchrone)
 			CANSPY_DEVICE_POINTER(svc_ptr->dev_ptr->dev_id)->svc_async--;
 		else
 			CANSPY_DEVICE_POINTER(svc_ptr->dev_ptr->dev_id)->svc_sync--;
-		
+
 		svc_ptr->started = false;
 		svc_ptr->svc_func(SVC_STOP, NULL);
 
@@ -180,16 +180,16 @@ int canspy_service_stop(CANSPY_SERVICE_DESC *svc_ptr, CANSPY_DEVICE_ID dev_id, c
   * @retval The next service
   */
 CANSPY_SERVICE_DESC *canspy_service_walk(CANSPY_DEVICE_DESC *dev_ptr, CANSPY_SERVICE_DESC *cur_svc){
-	
+
 	if(dev_ptr == NULL || dev_ptr->svc_length <= 0)
 		return NULL;
-	
+
 	if(cur_svc == NULL)
 		return &(dev_ptr->svc_list[0]);
-	
+
 	if(cur_svc->svc_id >= dev_ptr->svc_length - 1)
 		return NULL;
-	
+
 	return &(dev_ptr->svc_list[cur_svc->svc_id + 1]);
 }
 
@@ -204,37 +204,37 @@ CANSPY_SERVICE_DESC *canspy_service_find(CANSPY_DEVICE_ID dev_id, const char *sv
 
 	uint16_t s, e;
 	uint16_t i, j;
-	
+
 	if(svc_name == NULL && svc_func == NULL && dev_id == CANSPY_NODEVICE){
 
 		return NULL;
 	}
-		
+
 	/* If no device is specified then all devices are considered */
 	if(dev_id == CANSPY_NODEVICE){
-		
+
 		s = CANSPY_DEVICE_FIRST;
 		e = CANSPY_DEVICES;
 	}
 	else{
-		
+
 		s = dev_id;
 		e = s + 1;
 	}
-	
+
 	for(i = s; i < e; i++){
-		
+
 		for(j = 0; j < CANSPY_DEVICE_POINTER(i)->svc_length; j++){
-			
+
 			/* If no service is specified either by name or address, we return the first activated exclusive service */
 			if((svc_name == NULL && svc_func == NULL && CANSPY_DEVICE_POINTER(i)->svc_list[j].started && CANSPY_DEVICE_POINTER(i)->svc_list[j].exclusive)
 			|| (svc_name != NULL && strncmp(svc_name, CANSPY_DEVICE_POINTER(i)->svc_list[j].svc_name, CANSPY_PRINT_MAX_Service) == 0)
 			|| (svc_func != NULL && CANSPY_DEVICE_POINTER(i)->svc_list[j].svc_func == svc_func)){
-				
+
 				return &(CANSPY_DEVICE_POINTER(i)->svc_list[j]);
 			}
 		}
 	}
-		
+
 	return NULL;
 }

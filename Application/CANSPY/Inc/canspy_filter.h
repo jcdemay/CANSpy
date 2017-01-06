@@ -32,7 +32,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #ifndef __CANSPY_FILTER_H
 #define __CANSPY_FILTER_H
@@ -47,7 +47,7 @@
 
 /* Exported typedefs ---------------------------------------------------------*/
 typedef enum _CANSPY_FILTER_INT{
-	
+
 	INT_LOW,
 	INT_HIG,
 	INT_EQU,
@@ -57,7 +57,7 @@ typedef enum _CANSPY_FILTER_INT{
 CANSPY_FILTER_INT;
 
 typedef enum _CANSPY_FILTER_CAN{
-	
+
 	CAN_ANY,
 	CAN_IF1 = CAN1_IF,
 	CAN_IF2 = CAN2_IF,
@@ -66,7 +66,7 @@ typedef enum _CANSPY_FILTER_CAN{
 CANSPY_FILTER_CAN;
 
 typedef enum _CANSPY_FILTER_RTR{
-	
+
 	RTR_DAT = CAN_RTR_DATA,
 	RTR_ANY,
 	RTR_REM = CAN_RTR_REMOTE,
@@ -74,7 +74,7 @@ typedef enum _CANSPY_FILTER_RTR{
 CANSPY_FILTER_RTR;
 
 typedef enum _CANSPY_FILTER_BUF{
-	
+
 	BUF_ANY,
 	BUF_BEG,
 	BUF_END,
@@ -85,7 +85,7 @@ typedef enum _CANSPY_FILTER_BUF{
 CANSPY_FILTER_BUF;
 
 typedef enum _CANSPY_FILTER_ACT{
-	
+
 	ACT_DROP,
 	ACT_ALTR,
 	ACT_FWRD,
@@ -94,7 +94,7 @@ typedef enum _CANSPY_FILTER_ACT{
 CANSPY_FILTER_ACT;
 
 typedef struct _CANSPY_FILTER_RULE{
-	
+
 	uint8_t rul_id;
 	CANSPY_FILTER_CAN can_if;
 	uint32_t can_id;
@@ -113,7 +113,7 @@ typedef struct _CANSPY_FILTER_RULE{
 CANSPY_FILTER_RULE;
 
 typedef struct _CANSPY_FILTER_DESC{
-	
+
 	CANSPY_FILTER_RULE *rul_list;
 	int rul_size;
 }

@@ -33,7 +33,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #include "canspy_pcap.h"
 #include "canspy_eth.h"
@@ -47,12 +47,12 @@ CANSPY_PCAP_HEADER_GLOBAL CANSPY_PCAP_FILE_Header = {0xa1b2c3d4, 0x2, 0x4, 0x0, 
   * @brief  Check if a file is a valid PCAP.
   * @param  fp: a pointer to an open and valid file structure.
   * @retval Exit Status
-  */  
+  */
 int canspy_pcap_check(CANSPY_SDCARD_FIL *fp){
-	
+
 	UINT read;
 	static CANSPY_PCAP_HEADER_GLOBAL fil_header;
-	
+
 	if(canspy_sdcard_read(fp, &fil_header, sizeof(fil_header), &read) != EXIT_SUCCESS || read != sizeof(fil_header)
 	|| memcmp(&fil_header, &CANSPY_PCAP_FILE_Header, sizeof(fil_header)) != 0)
 			return EXIT_FAILURE;
@@ -68,21 +68,21 @@ int canspy_pcap_check(CANSPY_SDCARD_FIL *fp){
   * @param  rec_header: a pointer to store the current record header (optional).
   * @param  can_if: a pointer to store the current frame source (optional).
   * @retval Exit Status
-  */  
+  */
 int canspy_pcap_walk(CANSPY_SDCARD_FIL *fp, SOCKETCAN *cap_sock, CANSPY_PCAP_HEADER_RECORD *rec_header, uint8_t *can_if){
 
 	UINT read;
 	uint16_t can_type;
 	static uint8_t src_mac[6];
 	static CANSPY_PCAP_HEADER_RECORD new_header;
-	
+
 	while(canspy_sdcard_read(fp, &new_header, sizeof(new_header), &read) == EXIT_SUCCESS && read == sizeof(new_header)){
-	
+
 		if(canspy_sdcard_read(fp, ETH_Tx_Buf[0], new_header.incl_len, &read) != EXIT_SUCCESS || read != new_header.incl_len)
 			return EXIT_FAILURE;
-		
+
 		can_type = canspy_eth_recv(ETH_Tx_Buf[0], cap_sock, sizeof(*cap_sock), NULL, src_mac);
-		
+
 		if(can_type == CANSPY_ETH_Type[CAN1_RX] || can_type == CANSPY_ETH_Type[CAN2_RX]){
 
 			if(can_if != NULL){
@@ -92,7 +92,7 @@ int canspy_pcap_walk(CANSPY_SDCARD_FIL *fp, SOCKETCAN *cap_sock, CANSPY_PCAP_HEA
 				else if(memcmp(src_mac, CANSPY_ETH_Mac[CAN2_RX], sizeof(src_mac)) == 0)
 					*can_if = CAN2_IF;
 				else if(src_mac[0] == 0x00 && src_mac[1] == 0x80 && src_mac[2] == 0xE1){
-					
+
 					/* We assume here that the file comes from another CANSPY */
 					if(src_mac[5] == CAN1_IF)
 						*can_if = CAN1_IF;
@@ -104,14 +104,14 @@ int canspy_pcap_walk(CANSPY_SDCARD_FIL *fp, SOCKETCAN *cap_sock, CANSPY_PCAP_HEA
 				else
 					*can_if = 0;
 			}
-			
+
 			if(rec_header != NULL)
 				*rec_header = new_header;
-			
+
 			return EXIT_SUCCESS;
 		}
 	}
-	
+
 	return EXIT_FAILURE;
 }
 
@@ -127,7 +127,7 @@ int canspy_pcap_walk(CANSPY_SDCARD_FIL *fp, SOCKETCAN *cap_sock, CANSPY_PCAP_HEA
 int canspy_pcap_write(CANSPY_SDCARD_FIL *fp, SOCKETCAN *pcan_frame, CANSPY_PCAP_HEADER_RECORD *rec_header, uint8_t can_if){
 
 	canspy_eth_send(ETH_Tx_Buf[0], pcan_frame, sizeof(*pcan_frame), CANSPY_ETH_Mac[can_if], CANSPY_ETH_Mac[ETH_BROADCAST], CANSPY_ETH_Type[can_if], true);
-	
+
 	rec_header->ts_usec = HAL_GetTick();
 	rec_header->ts_sec = rec_header->ts_usec / 1000;
 	rec_header->ts_usec = rec_header->ts_usec - (rec_header->ts_sec * 1000);

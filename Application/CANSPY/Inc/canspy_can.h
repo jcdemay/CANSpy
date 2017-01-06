@@ -32,8 +32,8 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
- 
+  */
+
 #ifndef __CANSPY_CAN_H_
 #define __CANSPY_CAN_H_
 
@@ -49,7 +49,7 @@
 
 /* Exported typedefs ---------------------------------------------------------*/
 typedef struct _SOCKETCAN_{
-		
+
 	uint32_t	id;  /* 32 bits ID + EFF/RTR/ERR flags  */
 	uint8_t		dlc; /* payload length in byte (0 to 8) */
 	uint8_t		__pad;   /* padding  */

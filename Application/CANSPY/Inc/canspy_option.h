@@ -32,7 +32,7 @@
   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   ******************************************************************************
-  */ 
+  */
 
 #ifndef __CANSPY_OPTION_H
 #define __CANSPY_OPTION_H
@@ -64,7 +64,7 @@ typedef enum _CANSPY_OPTION_TYPE{
 CANSPY_OPTION_TYPE;
 
 typedef struct _CANSPY_OPTION_CMP{
-	
+
 	int var_id;
 	const char *var_name;
 	const char *var_desc;
@@ -78,14 +78,14 @@ typedef struct _CANSPY_OPTION_CMP{
 CANSPY_OPTION_CMP;
 
 typedef struct _CANSPY_OPTION_DESC{
-	
+
 	CANSPY_OPTION_CMP *var_list;
 	int var_size;
 }
 CANSPY_OPTION_DESC;
 
 typedef union _CANSPY_OPTION_CALL{
-	
+
 	CANSPY_OPTION_CMP *var_ptr;
 	CANSPY_DEVICE_DESC *dev_ptr;
 	CANSPY_SERVICE_DESC *svc_ptr;
@@ -93,7 +93,7 @@ typedef union _CANSPY_OPTION_CALL{
 CANSPY_OPTION_CALL;
 
 typedef enum _CANSPY_OPTION_REQ{
-	
+
 	OPT_SET = -6,
 	OPT_GET = -5,
 	OPT_STOP = -4,
