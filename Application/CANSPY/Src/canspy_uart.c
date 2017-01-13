@@ -439,7 +439,7 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 		canspy_shell_register(canspy_cmd_stats, "stats", "display information about the platform", "[list|reset] [CAN1|CAN2|ALL]", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_device, "device", "display or change device status", "[list|status|start|stop|pause|resume] <DEVICE>", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_service, "service", "display or change service status", "[list|status|start|stop] <SERVICE>", CANSPY_NODEVICE);
-		canspy_shell_register(canspy_cmd_option, "option", "display or change service and device options", "[list|get|set] <NAME> [VALUE]>", CANSPY_NODEVICE);
+		canspy_shell_register(canspy_cmd_option, "option", "display or change service and device options", "[list|get|set] <[NAME] <VALUE>>", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_filter, "filter", "display or change filtering rules", "[help|list|del|add] <[RULE] | [IF] [ID] [TYPE] [SIZE] [DATA] [ACTION] <CHANGE> ...>", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_inject, "inject", "inject frame on a CAN bus", "[CAN1|CAN2|ALL] [ID] [BYTE] ...", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_ls, "ls", "list the content of directories", "<PATH> ...", CANSPY_SDCARD);
@@ -452,6 +452,7 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 		canspy_shell_register(canspy_cmd_pcap, "pcap", "print a capture file (PCAP format)", "[PATH]", CANSPY_SDCARD);
 		canspy_shell_register(canspy_cmd_mkdir, "mkdir", "create new directories", "[PATH] <PATH> ...", CANSPY_SDCARD);
 		canspy_shell_register(canspy_cmd_rmdir, "rmdir", "remove non-empty directories", "[PATH] <PATH> ...", CANSPY_SDCARD);
+		canspy_shell_register(canspy_cmd_flash, "flash", "manage the flash memory", "[LIST|PRINT|ERASE|WRITE] <[SECTOR] <[NAME] [DATA]>", CANSPY_NODEVICE);
 	}
 	else if(flag == SVC_POST){
 

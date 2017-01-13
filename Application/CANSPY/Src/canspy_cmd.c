@@ -12,6 +12,7 @@
 	*           + Filter management
 	*           + CAN injection
 	*           + File management
+	*           + Flash management
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay
@@ -47,6 +48,7 @@
 #include "canspy_eth.h"
 #include "canspy_filter.h"
 #include "canspy_sdcard.h"
+#include "canspy_flash.h"
 #include "canspy_pcap.h"
 #include "canspy_print.h"
 #include "canspy_debug.h"
@@ -476,9 +478,7 @@ void canspy_cmd_filter(int argc, char **argv){
 	}
 	else if(argc == 3 && STRNICONSTCMP("del", argv[1]) == 0){
 
-		rul_id = strtol(argv[2], NULL, 0);
-
-		if(rul_id == 0)
+		if((rul_id = strtol(argv[2], NULL, 0)) == 0)
 			CANSPY_UART_STATIC_LINE("invalid rule ID");
 		else{
 
@@ -934,4 +934,76 @@ void canspy_cmd_pcap(int argc, char **argv){
 	}
 
 	canspy_sdcard_close(&CANSPY_CMD_FIL_Shared);
+}
+
+/**
+  * @brief  The flash command.
+  * @param  argc/argv: the standard input for commands.
+  * @retval None
+  */
+void canspy_cmd_flash(int argc, char **argv){
+
+	char *id;
+	uint32_t sector;
+	CANSPY_FLASH_FUNC *prn;
+
+	if(argc == 2 && STRNICONSTCMP("list", argv[1]) == 0){
+
+		for(sector = CANSPY_FLASH_FIRST; sector < CANSPY_FLASH_LAST; sector++){
+
+			canspy_print_format(CANSPY_HANDLE_UART, "%02i %05x ", sector, CANSPY_FLASH_LEN(sector));
+
+			if(!CANSPY_FLASH_FREE(sector)){
+
+				id = CANSPY_FLASH_IDS(sector);
+				canspy_print_format_line(CANSPY_HANDLE_UART, "%c%c%c%c", id[0], id[1], id[2], id[3]);
+			}
+			else
+				canspy_print_format_line(CANSPY_HANDLE_UART, "unassigned");
+		}
+	}
+	else if(argc >= 3){
+
+		sector = strtol(argv[2], NULL, 0);
+
+		if(sector >= CANSPY_FLASH_FIRST && sector < CANSPY_FLASH_LAST){
+
+			if(argc == 3 && STRNICONSTCMP("print", argv[1]) == 0){
+
+				if(!CANSPY_FLASH_FREE(sector)){
+
+					if(*(prn = CANSPY_FLASH_PRN(sector)) != NULL)
+						(*prn)(CANSPY_FLASH_PTR(sector));
+					else
+						canspy_print_format_line(CANSPY_HANDLE_UART, "%s", ((char *)CANSPY_FLASH_PTR(sector)));
+				}
+				else
+					CANSPY_UART_STATIC_LINE("sector not assigned");
+			}
+			else if(argc == 3 && STRNICONSTCMP("erase", argv[1]) == 0){
+
+				CANSPY_UART_STATIC_LINE("erasing...");
+				if(canspy_flash_erase(sector) == EXIT_SUCCESS)
+					CANSPY_UART_STATIC_LINE("done");
+				else
+					CANSPY_UART_STATIC_LINE("error");
+			}
+			else if(argc == 5 && STRNICONSTCMP("write", argv[1]) == 0){
+
+				CANSPY_UART_STATIC_LINE("writing...");
+				if(canspy_flash_write(CANSPY_FLASH_HNDL(sector), argv[3], CANSPY_FLASH_IDSTR) == EXIT_SUCCESS
+				&& canspy_flash_write((uint32_t)CANSPY_FLASH_PRN(sector), "\0\0\0\0", CANSPY_FLASH_PRINT) == EXIT_SUCCESS
+				&& canspy_flash_write((uint32_t)CANSPY_FLASH_PTR(sector), argv[4], strlen(argv[4]) + 1) == EXIT_SUCCESS)
+					CANSPY_UART_STATIC_LINE("done");
+				else
+					CANSPY_UART_STATIC_LINE("error");
+			}
+			else
+				CANSPY_UART_STATIC_LINE("invalid syntax, see help");
+		}
+		else
+			CANSPY_UART_STATIC_LINE("invalid sector, use the list subcommand");
+	}
+	else
+		CANSPY_UART_STATIC_LINE("invalid syntax, see help");
 }

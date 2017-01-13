@@ -63,5 +63,6 @@ void canspy_cmd_xxd(int argc, char **argv);
 void canspy_cmd_mkdir(int argc, char **argv);
 void canspy_cmd_rmdir(int argc, char **argv);
 void canspy_cmd_pcap(int argc, char **argv);
+void canspy_cmd_flash(int argc, char **argv);
 
 #endif /*_CANSPY_CMD_H*/
