@@ -47,9 +47,13 @@
   */
 char *CANSPY_UART_ERROR_Sequence = "Escape sequence not implemented";
 
+/** @brief  The global echo variable.
+  */
+bool CANSPY_UART_ECHO_Global = true;
+
 /** @brief  A pointer to the print service structure.
   */
-int CANSPY_HANDLE_UART_Svc_id = -1;
+int CANSPY_UART_HANDLE_Service = -1;
 
 /** @brief  Buffer and iterator for UART TX.
   */
@@ -63,11 +67,15 @@ int CANSPY_UART_Rx_Iter = 0;
 
 /** @brief  The three-character sequence (starts like two-character sequence)
   */
-uint8_t ESC_ARROW[] = {CHAR_ESC, CHAR_ARROW};
+uint8_t ESC_ARROW[] = {CHAR_ESC, CHAR_ARROW, CHAR_ESC};
 
 /** @brief  The delete sequence (in fact it is backspace)
   */
 uint8_t DEL_SEQ[] = {CHAR_BS, CHAR_SPACE, CHAR_BS};
+
+/** @brief  The new line sequence
+  */
+uint8_t NEW_SEQ[] = {CHAR_CR, CHAR_LF};
 
 /**
   * @brief  The UART device handler.
@@ -150,8 +158,13 @@ int canspy_uart_handler(uint8_t rx_char){
 	/* Setting the Rx flag */
 	CANSPY_SCHED_SIGNAL(UART_RX);
 
-	/* Dealing with escape sequences */
-	if(rx_char == CHAR_ESC){
+	/* Dealing with sequences */
+	if(b_drop_next == true){
+
+		/* The next character will now be processed */
+		b_drop_next = false;
+	}
+	else if(rx_char == CHAR_ESC){
 
 		/* Starting two-character escape sequence */
 		b_escape = true;
@@ -159,8 +172,9 @@ int canspy_uart_handler(uint8_t rx_char){
 	else if(b_escape){
 
 		b_escape = false;
+		ESC_ARROW[1] = rx_char;
 
-		if(rx_char == CHAR_ARROW){
+		if(rx_char == CHAR_ARROW || rx_char == CHAR_XARROW){
 
 			/* Starting three-character escape sequence */
 			b_arrow = true;
@@ -175,6 +189,8 @@ int canspy_uart_handler(uint8_t rx_char){
 	else if(b_arrow){
 
 		b_arrow = false;
+		b_echo = false;
+		ESC_ARROW[2] = rx_char;
 
 		if(rx_char == CHAR_LEFT){
 
@@ -212,54 +228,56 @@ int canspy_uart_handler(uint8_t rx_char){
 			CANSPY_DEBUG_ERROR_0(INFO, CANSPY_UART_ERROR_Sequence);
 		}
 
-		/* Preparing to echo the received character */
-		if(b_echo){
+		/* Echoing the whole sequence */
+		if(b_echo && CANSPY_UART_ECHO_Global){
 
 			while(HAL_UART_Transmit(&huart6, ESC_ARROW, sizeof(ESC_ARROW), UART_TX_TIMEOUT) != HAL_OK);
 		}
 	}
-	else if(rx_char == CHAR_DEL){
+	else if(rx_char == CHAR_DEL || rx_char == CHAR_BS){
 
 		/* Clearing the previous character if there is one */
 		if(CANSPY_UART_Rx_Iter > 0){
 
-			while(HAL_UART_Transmit(&huart6, DEL_SEQ, sizeof(DEL_SEQ), UART_TX_TIMEOUT) != HAL_OK);
+			if(CANSPY_UART_ECHO_Global)
+				while(HAL_UART_Transmit(&huart6, DEL_SEQ, sizeof(DEL_SEQ), UART_TX_TIMEOUT) != HAL_OK);
+
 			CANSPY_UART_Rx_Iter--;
 		}
 	}
-	else{
+	else if(rx_char == CHAR_CR || rx_char == CHAR_LF){
 
-		/* Checking if the character is supposed to be processed */
-		if(b_drop_next == false){
+		/* Echoing the new line while handling the CRLF issue */
+		if(rx_char == CHAR_CR){
 
-			/* Adding the received character to the shell buffer and make it echoable */
-			CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter] = rx_char;
-			CANSPY_UART_Rx_Iter++;
-			b_echo = true;
+			if(CANSPY_UART_ECHO_Global)
+				while(HAL_UART_Transmit(&huart6, NEW_SEQ, sizeof(NEW_SEQ), UART_TX_TIMEOUT) != HAL_OK);
 
-			/* Checking if a line break was received */
-			if((CANSPY_UART_Rx_Iter >= sizeof(CANSPY_UART_Rx_Buf)) || (CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter - 1] == CHAR_LF)){
-
-				if(CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter - 2] == CHAR_CR)
-					CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter - 2] = '\0';
-
-				/* Triggering the line break */
-				CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter - 1] = '\0';
-				CANSPY_UART_Rx_Iter = 0;
-				CANSPY_SCHED_SIGNAL(UART_BREAK);
-			}
+			b_drop_next = true;
 		}
 		else{
 
-			/* The next character will now be processed */
-			b_drop_next = false;
+			if(CANSPY_UART_ECHO_Global)
+				while(HAL_UART_Transmit(&huart6, NEW_SEQ + 1, sizeof(NEW_SEQ) - 1, UART_TX_TIMEOUT) != HAL_OK);
 		}
+
+		/* Triggering the line break */
+		CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter] = '\0';
+		CANSPY_UART_Rx_Iter = 0;
+		CANSPY_SCHED_SIGNAL(UART_BREAK);
+	}
+	else{
+
+		/* Adding the received character to the shell buffer */
+		CANSPY_UART_Rx_Buf[CANSPY_UART_Rx_Iter] = rx_char;
+		CANSPY_UART_Rx_Iter++;
+
+		/* Echoing the received character */
+		if(CANSPY_UART_ECHO_Global)
+			while(HAL_UART_Transmit(&huart6, &rx_char, 1, UART_TX_TIMEOUT) != HAL_OK);
 	}
 
-	if(b_echo)
-		return 0;
-	else
-		return !0;
+	return 0;
 }
 
 /**
@@ -274,7 +292,7 @@ void canspy_uart_queue(uint8_t *buffer, int length){
 	static int off_right, off_left;
 	static int print_space;
 
-	if(!CANSPY_SCHED_Running || CANSPY_HANDLE_UART_Svc_id == -1 || !CANSPY_DEVICE_POINTER(CANSPY_UART)->svc_list[CANSPY_HANDLE_UART_Svc_id].started){
+	if(!CANSPY_SCHED_Running || CANSPY_UART_HANDLE_Service == -1 || !CANSPY_DEVICE_POINTER(CANSPY_UART)->svc_list[CANSPY_UART_HANDLE_Service].started){
 
 		while(HAL_UART_Transmit(&huart6, (uint8_t *)buffer, length, UART_TX_TIMEOUT) != HAL_OK);
 		return;
@@ -335,7 +353,7 @@ int canspy_uart_print(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 
 	if(flag == SVC_INIT){
 
-		CANSPY_HANDLE_UART_Svc_id = opt->svc_ptr->svc_id;
+		CANSPY_UART_HANDLE_Service = opt->svc_ptr->svc_id;
 	}
 	else if(flag == UART_TX){
 
@@ -436,6 +454,7 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 
 		/* Shell commands are registered here */
 		canspy_shell_register(canspy_cmd_help, "help", "display help for commands", "<COMMAND>", CANSPY_NODEVICE);
+		canspy_shell_register(canspy_cmd_echo, "echo", "disable or enable input echo", "[off|on]", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_stats, "stats", "display information about the platform", "[list|reset] [CAN1|CAN2|ALL]", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_device, "device", "display or change device status", "[list|status|start|stop|pause|resume] <DEVICE>", CANSPY_NODEVICE);
 		canspy_shell_register(canspy_cmd_service, "service", "display or change service status", "[list|status|start|stop] <SERVICE>", CANSPY_NODEVICE);
@@ -464,7 +483,7 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 
 		static int history_offset = -1;
 
-		if(CANSPY_UART_Rx_Buf[0] == CHAR_ESC && CANSPY_UART_Rx_Buf[1] == CHAR_ARROW){
+		if(CANSPY_UART_Rx_Buf[0] == CHAR_ESC && (CANSPY_UART_Rx_Buf[1] == CHAR_ARROW || CANSPY_UART_Rx_Buf[1] == CHAR_XARROW)){
 
 			int command_length;
 
@@ -513,7 +532,9 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			/* Echoing and copying the command to retreive */
 			if((command_length = strlen(CANSPY_SHELL_HISTORY_Buf[history_offset])) > 0){
 
-				canspy_print_buffer(CANSPY_HANDLE_UART, CANSPY_SHELL_HISTORY_Buf[history_offset], command_length);
+				if(CANSPY_UART_ECHO_Global)
+					canspy_print_buffer(CANSPY_HANDLE_UART, CANSPY_SHELL_HISTORY_Buf[history_offset], command_length);
+
 				memcpy(CANSPY_UART_Rx_Buf, CANSPY_SHELL_HISTORY_Buf[history_offset], command_length);
 				CANSPY_UART_Rx_Iter = command_length;
 			}
@@ -539,7 +560,7 @@ int canspy_uart_shell(CANSPY_SERVICE_FLAG flag, CANSPY_OPTION_CALL *opt){
 			}
 
 			/* Check if a command prompt is necessary */
-			if(CANSPY_SERVICE_ACTIVE())
+			if(CANSPY_SERVICE_ACTIVE() && CANSPY_UART_ECHO_Global)
 				canspy_shell_prompt();
 		}
 	}

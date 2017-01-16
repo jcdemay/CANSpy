@@ -47,6 +47,7 @@
 
 /* Exported functions --------------------------------------------------------*/
 void canspy_cmd_help(int argc, char **argv);
+void canspy_cmd_echo(int argc, char **argv);
 void canspy_cmd_stats(int argc, char **argv);
 void canspy_cmd_device(int argc, char **argv);
 void canspy_cmd_service(int argc, char **argv);

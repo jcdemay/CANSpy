@@ -58,6 +58,21 @@
 CANSPY_SDCARD_FIL CANSPY_CMD_FIL_Shared;
 
 /**
+  * @brief  The echo command.
+  * @param  argc/argv: the standard input for commands.
+  * @retval None
+  */
+void canspy_cmd_echo(int argc, char **argv){
+
+	if(argc == 2 && STRNICONSTCMP("on", argv[1]) == 0)
+		CANSPY_UART_ECHO_Global = true;
+	else if(argc == 2 && STRNICONSTCMP("off", argv[1]) == 0)
+		CANSPY_UART_ECHO_Global = false;
+	else
+		CANSPY_UART_STATIC_LINE("invalid syntax, see help");
+}
+
+/**
   * @brief  The help command.
   * @param  argc/argv: the standard input for commands.
   * @retval None

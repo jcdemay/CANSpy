@@ -53,6 +53,7 @@
 #define CHAR_BS					0x08
 #define CHAR_ESC				0x1B
 #define CHAR_ARROW			0x5B
+#define CHAR_XARROW			0x4F
 #define CHAR_LEFT				0x44
 #define CHAR_RIGHT			0x43
 #define CHAR_DOWN				0x42
@@ -69,6 +70,7 @@
 /* Exported globals ----------------------------------------------------------*/
 extern uint8_t CANSPY_UART_Rx_Buf[UART_LINE_RX_BUF_SIZE];
 extern uint8_t CANSPY_UART_Tx_Buf[UART_LINE_TX_BUF_SIZE];
+extern bool CANSPY_UART_ECHO_Global;
 
 /* Exported functions --------------------------------------------------------*/
 int canspy_uart_device(CANSPY_DEVICE_CALL call, CANSPY_OPTION_CALL *opt);

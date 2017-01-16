@@ -59,7 +59,7 @@ HAL_StatusTypeDef MX_USART6_UART_Init(void){
   huart6.Init.Mode = UART_MODE_TX_RX;
   huart6.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart6.Init.OverSampling = UART_OVERSAMPLING_16;
-	
+
   return HAL_UART_Init(&huart6);
 }
 
@@ -67,17 +67,17 @@ HAL_StatusTypeDef MX_USART6_UART_Init(void){
   * @brief  This function initializes UART MSP.
   */
 void HAL_UART_MspInit(UART_HandleTypeDef* huart){
-	
+
   GPIO_InitTypeDef GPIO_InitStruct;
 
   if(huart->Instance==USART6){
 
     /* Peripheral clock enable */
     __USART6_CLK_ENABLE();
-  
-    /**USART6 GPIO Configuration    
+
+    /**USART6 GPIO Configuration
     PC6     ------> USART6_TX
-    PC7     ------> USART6_RX 
+    PC7     ------> USART6_RX
     */
     GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
@@ -101,46 +101,42 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* huart){
 
     /* Peripheral clock disable */
     __USART6_CLK_DISABLE();
-  
-    /**USART6 GPIO Configuration    
+
+    /**USART6 GPIO Configuration
     PC6     ------> USART6_TX
-    PC7     ------> USART6_RX 
+    PC7     ------> USART6_RX
     */
     HAL_GPIO_DeInit(GPIOC, GPIO_PIN_6|GPIO_PIN_7);
 
     /* Peripheral interrupt Deinit*/
     HAL_NVIC_DisableIRQ(USART6_IRQn);
   }
-} 
+}
 
 /**
   * @brief  This function handles USART6 global interrupt.
   */
 void USART6_IRQHandler(void){
-	
+
 	/* TX interrupts do not require any processing */
 	if(!__HAL_UART_GET_IT_SOURCE(&huart6, UART_IT_TXE) && !__HAL_UART_GET_IT_SOURCE(&huart6, UART_IT_TC)){
-		
-		/* Signaling that the IRQ has been handled */
+
+		/* Signaling that the IRQ is being handled */
 		HAL_UART_IRQHandler(&huart6);
 
-		/* Handling the IRQ and echoing the received character if specified */
-		if(UART_Rx_Handler(UART_Rx_Buf[UART_Rx_Iter]) == 0){
-			
-			while(HAL_UART_Transmit(&huart6, UART_Rx_Buf + UART_Rx_Iter, 1, UART_TX_TIMEOUT) != HAL_OK);
-		}
-		
+		/* Handling the IRQ */
 		UART_Rx_Iter++;
-		
+		UART_Rx_Handler(UART_Rx_Buf[UART_Rx_Iter - 1]);
+
 		/* Resetting the interrupt when UART buffer is full */
-		if(UART_Rx_Iter >= sizeof(UART_Rx_Buf)) {
-			
+		if(UART_Rx_Iter >= sizeof(UART_Rx_Buf)){
+
 			UART_Rx_Iter = 0;
 			HAL_UART_Receive_IT(&huart6, UART_Rx_Buf, sizeof(UART_Rx_Buf));
 		}
 	}
 	else{
-		
+
 		/* Signaling that the IRQ has been handled */
 		HAL_UART_IRQHandler(&huart6);
 	}

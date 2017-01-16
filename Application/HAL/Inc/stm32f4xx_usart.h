@@ -43,7 +43,7 @@
 #include "stm32f4xx_hal.h"
 
 /* Exported constants --------------------------------------------------------*/
-#define UART_RX_BUF_SIZE 6
+#define UART_RX_BUF_SIZE 12
 #define UART_LINE_RX_BUF_SIZE (46 + 64)
 #define UART_LINE_TX_BUF_SIZE 9600
 #define UART_TX_TIMEOUT 10
