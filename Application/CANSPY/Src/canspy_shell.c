@@ -8,8 +8,8 @@
   *          This file provides all the functions needed by the SHELL service:
   *           + Registering commands
   *           + Parsing command lines
-	*           + Executing commands
-	*           + Shell history
+  *           + Executing commands
+  *           + Shell history
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

@@ -7,9 +7,9 @@
   * @brief   Option module core.
   *          This file provides all the functions to manage options:
   *           + Registering
-	*           + Removing
+  *           + Removing
   *           + Walking
-	*           + Accessing
+  *           + Accessing
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

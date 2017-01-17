@@ -7,10 +7,10 @@
   * @brief   Sched module core.
   *          This file provides all the functions to manage services:
   *           + Registering
-	*           + Starting
-	*           + Stopping
-	*           + Walking
-	*           + Finding
+  *           + Starting
+  *           + Stopping
+  *           + Walking
+  *           + Finding
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

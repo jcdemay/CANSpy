@@ -8,7 +8,7 @@
   *          This file provides all the functions needed to print data:
   *           + LED signaling
   *           + Formatting
-	*           + Multi-output printing
+  *           + Multi-output printing
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

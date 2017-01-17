@@ -7,12 +7,12 @@
   * @brief   Device module core.
   *          This file provides all the functions to manage devices:
   *           + Registering
-	*           + Starting
-	*           + Pausing
-	*           + Resuming
-	*           + Stopping
+  *           + Starting
+  *           + Pausing
+  *           + Resuming
+  *           + Stopping
   *           + Walking
-	*           + Finding
+  *           + Finding
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

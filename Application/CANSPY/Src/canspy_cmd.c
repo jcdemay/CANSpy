@@ -7,12 +7,12 @@
   * @brief   CMD module extension.
   *          This file provides all the commands needed by the SHELL service:
   *           + Device management
-	*           + Service management
-	*           + Option management
-	*           + Filter management
-	*           + CAN injection
-	*           + File management
-	*           + Flash management
+  *           + Service management
+  *           + Option management
+  *           + Filter management
+  *           + CAN injection
+  *           + File management
+  *           + Flash management
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay
@@ -754,12 +754,6 @@ void canspy_cmd_cat(int argc, char **argv){
   */
 void canspy_cmd_xxd(int argc, char **argv){
 
-	int i, j;
-	UINT read;
-	int word_size = 2;
-	int line_size = 16;
-	char buf[line_size];
-
 	if(argc != 2){
 
 		CANSPY_UART_STATIC_LINE("invalid number of arguments");
@@ -774,36 +768,7 @@ void canspy_cmd_xxd(int argc, char **argv){
 		return;
 	}
 
-	i = 0;
-
-	while(canspy_sdcard_read(&CANSPY_CMD_FIL_Shared, buf, line_size, &read) == EXIT_SUCCESS){
-
-		canspy_print_format(CANSPY_HANDLE_UART, "%07x: ", i);
-		i += line_size;
-
-		for(j = 0; j < read; j++){
-
-			if((j != 0) && (j % word_size == 0))
-					CANSPY_UART_STATIC_STRING(" ");
-
-			canspy_print_format(CANSPY_HANDLE_UART, "%02x", buf[j]);
-		}
-
-		for(j = read; j < line_size; j++){
-
-			if((j != 0) && (j % word_size == 0))
-					CANSPY_UART_STATIC_STRING(" ");
-
-			CANSPY_UART_STATIC_STRING("  ");
-		}
-
-		CANSPY_UART_STATIC_STRING(" ");
-
-		for(j = 0; j < read; j++)
-			canspy_print_printable(CANSPY_HANDLE_UART, buf[j]);
-
-		CANSPY_UART_BREAK();
-	}
+	canspy_print_hexdump((CANSPY_PRINT_READER)&canspy_sdcard_read, true, &CANSPY_CMD_FIL_Shared, 2, 16);
 
 	canspy_sdcard_close(&CANSPY_CMD_FIL_Shared);
 }
@@ -990,7 +955,7 @@ void canspy_cmd_flash(int argc, char **argv){
 					if(*(prn = CANSPY_FLASH_PRN(sector)) != NULL)
 						(*prn)(CANSPY_FLASH_PTR(sector));
 					else
-						canspy_print_format_line(CANSPY_HANDLE_UART, "%s", ((char *)CANSPY_FLASH_PTR(sector)));
+						canspy_print_hexdump(&canspy_flash_read, false, CANSPY_FLASH_PTR(sector), 2, 16);
 				}
 				else
 					CANSPY_UART_STATIC_LINE("sector not assigned");

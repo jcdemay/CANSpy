@@ -86,5 +86,6 @@ int canspy_flash_write(uint32_t flash_addr, void *data, int size);
 void *canspy_flash_search(char flash_id[CANSPY_FLASH_IDSTR]);
 void *canspy_flash_assign(size_t size, char flash_id[CANSPY_FLASH_IDSTR], CANSPY_FLASH_FUNC flash_print);
 int canspy_flash_store(void **flash_ptr, void *data, int size, bool quick);
+int canspy_flash_read(void *src, void *dst, int length, unsigned int *p_read);
 
 #endif /*_CANSPY_FLASH_H*/

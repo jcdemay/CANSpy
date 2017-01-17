@@ -43,6 +43,9 @@
 #include <stdbool.h>
 #include <string.h>
 
+/* Exported typedefs ---------------------------------------------------------*/
+typedef int (*CANSPY_PRINT_READER)(void *, void *, int, unsigned int *);
+
 /* Exported constants --------------------------------------------------------*/
 #define TAB_LEN 8
 #define CANSPY_PRINT_BREAK "\r\n"
@@ -80,5 +83,6 @@ int canspy_print_format_buffer(char *buffer, int size, const char *format, ...);
 char *canspy_print_format_alloc(const char *format, ...);
 int canspy_print_padding(void *handle, const char *string, int len, int *p_max, int min);
 int canspy_print_padding_string(void *handle, const char *string, int len, int *p_max, int min);
+int canspy_print_hexdump(CANSPY_PRINT_READER print_reader, bool auto_inc, void *input_handle, int word_size, int line_size);
 
 #endif /*_CANSPY_PRINT_H*/

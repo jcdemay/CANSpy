@@ -8,8 +8,8 @@
   *          This file provides all the functions to manage the scheduler:
   *           + Initializing
   *           + Running
-	*           + Consuming flags
-	*           + Retreiving buffers
+  *           + Consuming flags
+  *           + Retreiving buffers
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay

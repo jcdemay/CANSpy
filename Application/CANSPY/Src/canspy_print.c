@@ -8,7 +8,7 @@
   *          This file provides all the functions needed to print data:
   *           + Output selection
   *           + Formatting
-	*           + Line-breaking
+  *           + Line-breaking
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay
@@ -303,4 +303,59 @@ int canspy_print_padding_string(void *handle, const char *string, int len, int *
 		len = strlen(string);
 
 	return canspy_print_string(handle, string, len) | (*p_max != 0 ? canspy_print_padding(handle, string, len, p_max, min) : EXIT_SUCCESS);
+}
+
+/**
+  * @brief  Print data using the hexdump format.
+  * @param  print_reader: the reader function that provides data.
+  * @param  auto_inc: specifies if incrementing is handled by the reader function.
+  * @param  input_handle: the handle used to request data.
+  * @param  word_size: the word size.
+  * @param  line_size: the line size.
+  * @retval Exit Status
+  */
+int canspy_print_hexdump(CANSPY_PRINT_READER print_reader, bool auto_inc, void *input_handle, int word_size, int line_size){
+
+	int i, j;
+	UINT read;
+	char buf[line_size];
+
+	i = 0;
+
+	while(print_reader(input_handle, buf, line_size, &read) == EXIT_SUCCESS){
+
+		if(auto_inc == false)
+			input_handle = (uint8_t *)input_handle + read;
+
+		canspy_print_format(CANSPY_HANDLE_UART, "%07x: ", i);
+		i += line_size;
+
+		for(j = 0; j < read; j++){
+
+			if((j != 0) && (j % word_size == 0))
+					CANSPY_UART_STATIC_STRING(" ");
+
+			canspy_print_format(CANSPY_HANDLE_UART, "%02x", buf[j]);
+		}
+
+		for(j = read; j < line_size; j++){
+
+			if((j != 0) && (j % word_size == 0))
+					CANSPY_UART_STATIC_STRING(" ");
+
+			CANSPY_UART_STATIC_STRING("  ");
+		}
+
+		CANSPY_UART_STATIC_STRING(" ");
+
+		for(j = 0; j < read; j++)
+			canspy_print_printable(CANSPY_HANDLE_UART, buf[j]);
+
+		CANSPY_UART_BREAK();
+
+		if(auto_inc == false && read < line_size)
+			break;
+	}
+
+	return EXIT_SUCCESS;
 }

@@ -8,9 +8,10 @@
   *          This file provides all the functions to manage the flash:
   *           + Erasing
   *           + Programming
-	*           + Overwriting
-	*           + Assigning
-	*           + Searching
+  *           + Overwriting
+  *           + Assigning
+  *           + Searching
+  *           + Reading
   *
   ******************************************************************************
   * COPYRIGHT(c) 2016 Arnaud Lebrun and Jonathan-Christofer Demay
@@ -301,9 +302,9 @@ void *canspy_flash_search(char flash_id[CANSPY_FLASH_IDSTR]){
   */
 int canspy_flash_store(void **flash_ptr, void *data, int size, bool force){
 
-	int result;
 	void *new_ptr;
 	uint32_t sector;
+	CANSPY_FLASH_ERROR result;
 
 	result = canspy_flash_test((uint32_t)*flash_ptr, data, size, &sector, force);
 
@@ -323,7 +324,7 @@ int canspy_flash_store(void **flash_ptr, void *data, int size, bool force){
 
 			if((new_ptr = canspy_flash_alloc(size, CANSPY_FLASH_IDS(sector), *CANSPY_FLASH_PRN(sector), true)) == NULL){
 
-				CANSPY_DEBUG_ERROR_1(ERROR, "Failed to reallocate flash memory for ID %s", NULL);
+				CANSPY_DEBUG_ERROR_4(ERROR, "Failed to reallocate flash memory for ID %c%c%c%c", CANSPY_FLASH_IDS(sector)[0], CANSPY_FLASH_IDS(sector)[1], CANSPY_FLASH_IDS(sector)[2], CANSPY_FLASH_IDS(sector)[3]);
 				return EXIT_FAILURE;
 			}
 			else{
@@ -335,4 +336,41 @@ int canspy_flash_store(void **flash_ptr, void *data, int size, bool force){
 	}
 
 	return canspy_flash_write((uint32_t)*flash_ptr, data, size);
+}
+
+/**
+  * @brief  Buffered reading at a flash address.
+	* @param  src: a pointer to the flash source address.
+  * @param  dst: a pointer to the destination address.
+  * @param  length: the number of bytes to read.
+  * @param  p_read: a pointer to store the read bytes.
+  * @retval Exit Status
+  */
+int canspy_flash_read(void *src, void *dst, int length, unsigned int *p_read){
+
+	uint32_t sector;
+	CANSPY_FLASH_ERROR result;
+
+	result = canspy_flash_test((uint32_t)src, dst, length, &sector, true);
+
+	if(result != FLASH_OK){
+
+		if(result != FLASH_BOUND){
+
+			CANSPY_DEBUG_ERROR_1(ERROR, "Invalid flash address %08x", src);
+			return EXIT_FAILURE;
+		}
+		else
+			length = (uint32_t)(CANSPY_FLASH_PTR(sector)) + CANSPY_FLASH_LEN(sector) - (uint32_t)src;
+	}
+
+	*p_read = length;
+
+	if(memcpy(dst, src, length) != dst){
+
+		CANSPY_DEBUG_ERROR_2(ERROR, "Invalid to copy data from address %08x to %08x", src, dst);
+		return EXIT_FAILURE;
+	}
+	else
+		return EXIT_SUCCESS;
 }
