@@ -218,7 +218,13 @@ int canspy_eth_send(void *buffer, const void *data, unsigned int size, uint8_t *
 		if(!CANSPY_DEVICE_ACTIVE(CANSPY_ETH))
 			return EXIT_FAILURE;
 
-		while((res = HAL_ETH_TransmitFrame(&heth, size + CANSPY_ETH_HEADER_SIZE)) == HAL_BUSY);
+		res = HAL_BUSY;
+		
+		do{
+			
+			res = HAL_ETH_TransmitFrame(&heth, size + CANSPY_ETH_HEADER_SIZE);
+		
+		}while(res == HAL_BUSY || res == HAL_ERROR);
 
 		if(res != HAL_OK){
 
